@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saififriends4ever-cell.github.io/sitemap.xml
