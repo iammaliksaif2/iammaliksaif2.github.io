@@ -40,7 +40,7 @@ portfolio/
 - Email: `saififriendsforever@gmail.com`
 - Phone: `+92 319 6947987`
 - WhatsApp: <https://wa.me/923196947987>
-- GitHub: <https://github.com/iammaliksaif2>
+- GitHub: <https://github.com/saififriends4ever-cell>
 - LinkedIn: <https://linkedin.com/in/muhammad-saif-4504b7364/>
 
 The contact form validates the visitor's details, then opens their email app
@@ -78,11 +78,11 @@ intentional placeholders and post-deployment updates:
 
 ## Deploy free on GitHub Pages
 
-Muhammad Saif's GitHub username is `iammaliksaif2`, so there are two good
+Muhammad Saif's GitHub username is `saififriends4ever-cell`, so there are two good
 options:
 
 - **Root URL (recommended for a personal portfolio):** name the repository
-  `iammaliksaif2.github.io`. The site will live at
+  `saififriends4ever-cell.github.io`. The site will live at
   `https://saififriends4ever-cell.github.io/`.
 - **Project URL:** name the repository e.g. `portfolio`. The site will live at
   `https://saififriends4ever-cell.github.io/portfolio/`.
@@ -90,7 +90,7 @@ options:
 ### Option A — upload in the browser (no Git needed)
 
 1. Sign in at <https://github.com>.
-2. Click **New repository**. Name it `iammaliksaif2.github.io` for a root URL,
+2. Click **New repository**. Name it `saififriends4ever-cell.github.io` for a root URL,
    or `portfolio` for a project URL. Keep it **Public**, then click
    **Create repository**.
 3. On the empty repository page, click **uploading an existing file**.
@@ -119,12 +119,12 @@ git init
 git add .
 git commit -m "Add Muhammad Saif portfolio website"
 git branch -M main
-git remote add origin https://github.com/iammaliksaif2/iammaliksaif2.github.io.git
+git remote add origin https://github.com/saififriends4ever-cell/saififriends4ever-cell.github.io.git
 git push -u origin main
 ```
 
 For a project repository, use
-`https://github.com/iammaliksaif2/portfolio.git` as the remote instead. Then
+`https://github.com/saififriends4ever-cell/portfolio.git` as the remote instead. Then
 enable Pages as in step 6 above. Every future `git push` redeploys
 automatically.
 
