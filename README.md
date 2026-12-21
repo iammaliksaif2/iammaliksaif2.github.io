@@ -41,7 +41,7 @@ portfolio/
 - Phone: `+92 319 6947987`
 - WhatsApp: <https://wa.me/923196947987>
 - GitHub: <https://github.com/saififriends4ever-cell>
-- LinkedIn: <https://linkedin.com/in/muhammad-saif-4504b7364/>
+- LinkedIn: <https://linkedin.com/in/iammaliksaif2/>
 
 The contact form validates the visitor's details, then opens their email app
 with a pre-filled message addressed to `saififriendsforever@gmail.com`
