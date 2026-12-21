@@ -40,7 +40,7 @@ portfolio/
 - Email: `saififriendsforever@gmail.com`
 - Phone: `+92 319 6947987`
 - WhatsApp: <https://wa.me/923196947987>
-- GitHub: <https://github.com/saififriends4ever-cell>
+- GitHub: <https://github.com/iammaliksaif2>
 - LinkedIn: <https://linkedin.com/in/iammaliksaif2/>
 
 The contact form validates the visitor's details, then opens their email app
@@ -73,24 +73,24 @@ intentional placeholders and post-deployment updates:
 | Profile photo | `assets/images/profile.jpg` | Already added. To change it later, replace this file with another portrait photo (roughly 4:5, e.g. 800×1000) using the same filename. |
 | Projects | `#projects` in `index.html` | Replace each “Project title coming soon” card with a real project: image in `assets/images/` (roughly 16:10, e.g. 1200×750), title, honest description, technology/service tags, and real links. Only publish projects and results you can evidence. |
 | Testimonials | `#testimonials` in `index.html` | Replace the placeholders only with genuine client feedback, published with permission. |
-| Canonical / social URLs | Top of `index.html` | Set to https://saififriends4ever-cell.github.io/ for GitHub Pages deployment. Update these if you move to a custom domain. |
+| Canonical / social URLs | Top of `index.html` | Set to https://iammaliksaif2.github.io/ for GitHub Pages deployment. Update these if you move to a custom domain. |
 | Colours and fonts | `:root` at the top of `style.css` | Professional blue, dark grey, white and golden accent tokens live there; change them once and the whole site follows. Typography uses a system font stack, so there are no external font requests. |
 
 ## Deploy free on GitHub Pages
 
-Muhammad Saif's GitHub username is `saififriends4ever-cell`, so there are two good
+Muhammad Saif's GitHub username is `iammaliksaif2`, so there are two good
 options:
 
 - **Root URL (recommended for a personal portfolio):** name the repository
-  `saififriends4ever-cell.github.io`. The site will live at
-  `https://saififriends4ever-cell.github.io/`.
+  `iammaliksaif2.github.io`. The site will live at
+  `https://iammaliksaif2.github.io/`.
 - **Project URL:** name the repository e.g. `portfolio`. The site will live at
-  `https://saififriends4ever-cell.github.io/portfolio/`.
+  `https://iammaliksaif2.github.io/portfolio/`.
 
 ### Option A — upload in the browser (no Git needed)
 
 1. Sign in at <https://github.com>.
-2. Click **New repository**. Name it `saififriends4ever-cell.github.io` for a root URL,
+2. Click **New repository**. Name it `iammaliksaif2.github.io` for a root URL,
    or `portfolio` for a project URL. Keep it **Public**, then click
    **Create repository**.
 3. On the empty repository page, click **uploading an existing file**.
@@ -104,8 +104,8 @@ options:
    **Source: Deploy from a branch**, **Branch: `main`**, folder **`/ (root)`**,
    then **Save**.
 7. Wait a minute or two, refresh the Pages settings, and open the live URL:
-   `https://saififriends4ever-cell.github.io/` (root repository) or
-   `https://saififriends4ever-cell.github.io/portfolio/` (project repository).
+   `https://iammaliksaif2.github.io/` (root repository) or
+   `https://iammaliksaif2.github.io/portfolio/` (project repository).
 8. Update the canonical, Open Graph and Schema.org URLs in `index.html` to the
    live URL, then re-upload that file.
 
@@ -119,12 +119,12 @@ git init
 git add .
 git commit -m "Add Muhammad Saif portfolio website"
 git branch -M main
-git remote add origin https://github.com/saififriends4ever-cell/saififriends4ever-cell.github.io.git
+git remote add origin https://github.com/iammaliksaif2/iammaliksaif2.github.io.git
 git push -u origin main
 ```
 
 For a project repository, use
-`https://github.com/saififriends4ever-cell/portfolio.git` as the remote instead. Then
+`https://github.com/iammaliksaif2/portfolio.git` as the remote instead. Then
 enable Pages as in step 6 above. Every future `git push` redeploys
 automatically.
 
