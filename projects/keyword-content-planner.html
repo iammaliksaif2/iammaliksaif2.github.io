@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyword &amp; Content Brief Planner — Muhammad Saif</title>
+<meta name="description" content="Turn a primary keyword into a structured SEO content brief: search intent, H1 and H2 outline, title and meta drafts, internal links and FAQ ideas. Built by Muhammad Saif.">
+<meta name="author" content="Muhammad Saif">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#123a6d">
+<link rel="canonical" href="https://saififriends4ever-cell.github.io/projects/keyword-content-planner.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keyword &amp; Content Brief Planner — Muhammad Saif">
+<meta property="og:description" content="Generate a structured SEO content brief from a primary keyword, audience and page type.">
+<meta property="og:url" content="https://saififriends4ever-cell.github.io/projects/keyword-content-planner.html">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<style>
+:root{--blue-950:#0a1f3d;--blue-900:#123a6d;--blue-700:#1d5fb8;--blue-500:#2b7de0;--blue-100:#eaf2fd;--blue-50:#f4f8fe;--grey-950:#14181f;--grey-800:#252b35;--grey-600:#4b5565;--grey-200:#e2e8f0;--gold:#c9a227;--gold-light:#e8c766;--green:#137547;--amber:#9a6b00;--radius:18px;--shadow:0 14px 38px rgba(10,31,61,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--grey-800);background:linear-gradient(180deg,var(--blue-50),#fff 420px);line-height:1.6}
+a{color:var(--blue-700)}:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px;border-radius:6px}
+.container{width:min(1100px,calc(100% - 40px));margin-inline:auto}
+header{background:linear-gradient(140deg,var(--grey-950),var(--blue-950) 60%,var(--blue-900));color:#dbe7f7;padding:1.1rem 0 3rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none;font-weight:800}
+.brand-mark{background:linear-gradient(120deg,var(--blue-700),var(--blue-500));border:1px solid rgba(232,199,102,.6);border-radius:12px;padding:.45rem .6rem}
+.back{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:.5rem 1rem;border-radius:999px;font-weight:700}.back:hover{background:rgba(255,255,255,.12)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800;color:var(--gold-light);margin:2.6rem 0 .8rem}
+h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;margin:0 0 1rem;letter-spacing:-.02em}
+.lede{max-width:720px;font-size:1.08rem;margin:0}
+main{padding:2.2rem 0 4rem}
+.card{background:#fff;border:1px solid var(--grey-200);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem;margin-bottom:1.4rem}
+h2{margin:0 0 1rem;color:var(--grey-950);font-size:1.35rem}
+h3{color:var(--blue-900);margin:1.4rem 0 .5rem;font-size:1.05rem}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.field label{display:block;font-weight:700;color:var(--grey-950);margin-bottom:.35rem}
+input,select{width:100%;font:inherit;padding:.65rem .8rem;border:1px solid var(--grey-200);border-radius:12px;background:#fff;color:var(--grey-800)}
+input:focus,select:focus{border-color:var(--blue-500);outline:3px solid var(--blue-100)}
+.hint{font-size:.86rem;color:var(--grey-600);margin:.3rem 0 0}
+button{font:inherit;font-weight:700;border-radius:999px;padding:.65rem 1.25rem;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:linear-gradient(120deg,var(--blue-900),var(--blue-500));color:#fff}.btn-primary:hover{filter:brightness(1.1)}
+.btn-outline{background:#fff;border-color:var(--blue-700);color:var(--blue-700)}.btn-outline:hover{background:var(--blue-50)}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.2rem}
+.badge{display:inline-block;background:var(--blue-100);color:var(--blue-900);font-weight:800;border-radius:999px;padding:.3rem .9rem}
+ul{margin:.3rem 0;padding-left:1.3rem}li{margin:.25rem 0}
+.draft{background:var(--blue-50);border:1px solid var(--grey-200);border-radius:12px;padding:.9rem 1.1rem}
+.counter{font-size:.82rem;font-weight:700;color:var(--amber)}.counter.good{color:var(--green)}
+.status{font-weight:700;color:var(--green)}
+[hidden]{display:none!important}
+footer{background:var(--grey-950);color:#c7d3e6;padding:2rem 0}footer a{color:var(--gold-light)}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:860px){.form-grid{grid-template-columns:1fr}.card{padding:1.15rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">MS</span> Muhammad Saif</a>
+      <a class="back" href="../index.html#projects">← Back to Portfolio</a>
+    </div>
+    <p class="eyebrow">Personal Project · SEO Tool</p>
+    <h1>Keyword &amp; Content Brief Planner</h1>
+    <p class="lede">Enter a primary keyword, who the page is for, and the page type. The planner classifies the likely search intent and drafts a structured content brief you can write from.</p>
+  </div>
+</header>
+<main class="container">
+  <section class="card" aria-labelledby="inputs-heading">
+    <h2 id="inputs-heading">Plan your page</h2>
+    <form id="planner-form">
+      <div class="form-grid">
+        <div class="field">
+          <label for="keyword">Primary keyword</label>
+          <input id="keyword" name="keyword" type="text" value="technical seo audit" autocomplete="off" required>
+          <p class="hint">Example: “local seo services in bahawalpur” or “how to improve website speed”.</p>
+        </div>
+        <div class="field">
+          <label for="audience">Target audience</label>
+          <input id="audience" name="audience" type="text" value="small business owners" autocomplete="off">
+          <p class="hint">Who should this page convince or help?</p>
+        </div>
+        <div class="field">
+          <label for="pagetype">Page type</label>
+          <select id="pagetype" name="pagetype">
+            <option value="blog">Blog / guide</option>
+            <option value="service" selected>Service page</option>
+            <option value="landing">Landing page</option>
+            <option value="local">Local page</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn-primary">Generate content brief</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" id="brief" aria-labelledby="brief-heading" hidden>
+    <h2 id="brief-heading">Your content brief</h2>
+    <p>Likely search intent: <span class="badge" id="intent"></span></p>
+    <p id="intent-note"></p>
+
+    <h3>Suggested H1</h3>
+    <p class="draft" id="h1"></p>
+
+    <h3>Suggested H2 outline</h3>
+    <ul id="outline"></ul>
+
+    <h3>Title tag draft <span class="counter" id="title-counter"></span></h3>
+    <p class="draft" id="title-draft"></p>
+
+    <h3>Meta description draft <span class="counter" id="meta-counter"></span></h3>
+    <p class="draft" id="meta-draft"></p>
+
+    <h3>Internal linking suggestions</h3>
+    <ul id="links"></ul>
+
+    <h3>FAQ ideas</h3>
+    <ul id="faqs"></ul>
+
+    <h3>Writing notes</h3>
+    <ul id="notes"></ul>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" id="copy">Copy brief</button>
+      <button type="button" class="btn-outline" id="download">Download brief (.txt)</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container foot">
+    <p>Built by <strong>Muhammad Saif</strong> — SEO Expert &amp; Front-End Developer, Bahawalpur, Pakistan.</p>
+    <p><a href="../index.html">Portfolio</a> · <a href="mailto:saififriendsforever@gmail.com">Email</a> · <a href="https://wa.me/923196947987" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://github.com/saififriends4ever-cell" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+<script>
+"use strict";
+function $(id){ return document.getElementById(id); }
+function titleCase(s){
+  return s.split(/\s+/).map(function(w){
+    return w ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  }).join(" ");
+}
+function classifyIntent(kw){
+  var k = " " + kw.toLowerCase() + " ";
+  if (/\b(near me|in [a-z]+|nearby|local)\b/.test(k) && /\b(service|services|agency|company|expert|consultant|near me)\b/.test(k))
+    return { label:"Local / transactional", note:"The searcher likely wants a provider in a specific area. Lead with location, services, proof of work and an easy contact route." };
+  if (/\b(buy|price|pricing|cost|hire|book|order|quote|cheap|discount|deal)\b/.test(k))
+    return { label:"Transactional", note:"The searcher is close to acting. Make the offer, process and next step obvious, and remove friction from contacting or buying." };
+  if (/\b(best|top|review|reviews|vs|versus|compare|comparison|alternative|alternatives)\b/.test(k))
+    return { label:"Commercial investigation", note:"The searcher is comparing options. Use honest comparisons, clear criteria and evidence to help them choose." };
+  if (/^\s*(how|what|why|when|where|which|who)\b/.test(kw.toLowerCase()) || /\b(guide|tutorial|tips|examples|checklist|meaning|definition)\b/.test(k))
+    return { label:"Informational", note:"The searcher wants to learn. Answer the question directly and early, then go deeper with steps and examples." };
+  return { label:"Informational / commercial (mixed)", note:"Intent is not obvious from the keyword alone. Check the current Google results for this term and match the dominant page type and angle." };
+}
+var briefText = "";
+function list(el, items){
+  el.innerHTML = "";
+  items.forEach(function(t){ var li = document.createElement("li"); li.textContent = t; el.appendChild(li); });
+}
+function counter(el, text, min, max){
+  el.textContent = "(" + text.length + " chars, ideal " + min + "–" + max + ")";
+  el.className = "counter" + (text.length >= min && text.length <= max ? " good" : "");
+}
+function generate(){
+  var kw = $("keyword").value.trim().replace(/\s+/g, " ");
+  if (!kw) { $("keyword").focus(); return; }
+  var audience = $("audience").value.trim() || "your target audience";
+  var type = $("pagetype").value;
+  var Kw = titleCase(kw);
+  var intent = classifyIntent(kw);
+  var h1, outline, title, meta, links, faqs, notes;
+  if (type === "blog") {
+    h1 = Kw + ": A Practical Guide for " + titleCase(audience);
+    outline = ["What " + kw + " means (and why it matters)", "Key benefits of " + kw, "Step-by-step: how to approach " + kw,
+      "Common mistakes to avoid", "Tools and resources that help", "Frequently asked questions about " + kw];
+    title = Kw + " Guide: Steps, Tips & Mistakes to Avoid";
+    meta = "Learn " + kw + " with a practical, step-by-step guide written for " + audience + ". Clear steps, common mistakes and FAQs — read the full guide.";
+  } else if (type === "landing") {
+    h1 = Kw + " That Helps " + titleCase(audience) + " Grow";
+    outline = ["The problem " + audience + " face", "How our approach to " + kw + " works", "What is included",
+      "Why choose us", "Frequently asked questions", "Get started today"];
+    title = Kw + " | Get Started Today";
+    meta = "Looking for " + kw + "? A clear, structured service built for " + audience + ". See what is included and start the conversation today.";
+  } else if (type === "local") {
+    h1 = Kw + " for " + titleCase(audience);
+    outline = ["Our " + kw + " services in your area", "Areas we serve", "What is included in the service",
+      "Our process, step by step", "Why local businesses choose us", "Frequently asked questions", "Contact us for a free discussion"];
+    title = Kw + " | Local Experts You Can Talk To";
+    meta = "Need " + kw + "? Friendly, professional help for " + audience + " with a clear process and honest advice. Message us on WhatsApp to discuss your goals.";
+  } else {
+    h1 = Kw + " Services for " + titleCase(audience);
+    outline = ["What our " + kw + " service includes", "Who this service is for", "Our process: audit, plan, implement, measure",
+      "Deliverables you will receive", "Why work with us", "Frequently asked questions about " + kw, "Discuss your project"];
+    title = Kw + " Services | Muhammad Saif";
+    meta = "Professional " + kw + " services for " + audience + ", with a structured process and clear deliverables. Get in touch to discuss your website goals.";
+  }
+  links = [
+    "Link from your homepage/services hub to this page with anchor text close to “" + kw + "”.",
+    "Link from related blog posts to this page where " + kw + " is mentioned.",
+    "From this page, link out to 2–4 supporting pages (related services or guides).",
+    "Add this page to your XML sitemap and check it is indexable."
+  ];
+  faqs = [
+    "What is " + kw + " and who needs it?",
+    "How long does " + kw + " take to show results?",
+    "How much does " + kw + " cost?",
+    "What do you need from me to get started with " + kw + "?",
+    "How will we measure whether " + kw + " is working?"
+  ];
+  notes = [
+    "Use the primary keyword naturally in the H1, introduction, one or two H2s and the URL slug — do not stuff it.",
+    "Write for " + audience + " first: plain language, concrete steps, no invented statistics or results.",
+    "Add one clear call to action (contact form, email or WhatsApp) above the fold and at the end.",
+    "Add descriptive alt text to images and keep the page fast and mobile-friendly.",
+    "Consider FAQ schema only if the FAQs are visible on the page."
+  ];
+  $("intent").textContent = intent.label;
+  $("intent-note").textContent = intent.note;
+  $("h1").textContent = h1;
+  list($("outline"), outline);
+  $("title-draft").textContent = title; counter($("title-counter"), title, 50, 60);
+  $("meta-draft").textContent = meta; counter($("meta-counter"), meta, 140, 160);
+  list($("links"), links); list($("faqs"), faqs); list($("notes"), notes);
+  briefText = [
+    "CONTENT BRIEF", "Primary keyword: " + kw, "Target audience: " + audience,
+    "Page type: " + type, "Likely search intent: " + intent.label, intent.note, "",
+    "H1: " + h1, "", "H2 OUTLINE:"
+  ].concat(outline.map(function(o){ return "- " + o; })).concat([
+    "", "TITLE TAG (" + title.length + " chars): " + title,
+    "META DESCRIPTION (" + meta.length + " chars): " + meta, "",
+    "INTERNAL LINKING:"
+  ]).concat(links.map(function(o){ return "- " + o; })).concat([
+    "", "FAQ IDEAS:"
+  ]).concat(faqs.map(function(o){ return "- " + o; })).concat([
+    "", "WRITING NOTES:"
+  ]).concat(notes.map(function(o){ return "- " + o; })).concat([
+    "", "Brief generated with Muhammad Saif's Keyword & Content Brief Planner",
+    "https://saififriends4ever-cell.github.io/projects/keyword-content-planner.html"
+  ]).join("\n");
+  $("brief").hidden = false;
+  $("status").textContent = "";
+}
+$("planner-form").addEventListener("submit", function(e){ e.preventDefault(); generate(); });
+$("copy").addEventListener("click", function(){
+  function done(){ $("status").textContent = "Brief copied to clipboard."; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(briefText).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = briefText; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { $("status").textContent = "Copy failed — download the brief instead."; }
+    ta.remove();
+  }
+});
+$("download").addEventListener("click", function(){
+  var blob = new Blob([briefText + "\n"], { type:"text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "content-brief.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+});
+generate();
+</script>
+</body>
+</html>

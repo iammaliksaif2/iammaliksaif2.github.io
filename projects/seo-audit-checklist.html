@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive SEO Audit Checklist — Muhammad Saif</title>
+<meta name="description" content="A free interactive SEO audit checklist covering technical SEO, on-page, content, off-page and local SEO, with progress tracking and export. Built by Muhammad Saif.">
+<meta name="author" content="Muhammad Saif">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#123a6d">
+<link rel="canonical" href="https://saififriends4ever-cell.github.io/projects/seo-audit-checklist.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Interactive SEO Audit Checklist — Muhammad Saif">
+<meta property="og:description" content="Work through technical, on-page, content, off-page and local SEO checks with live progress and export.">
+<meta property="og:url" content="https://saififriends4ever-cell.github.io/projects/seo-audit-checklist.html">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<style>
+:root{--blue-950:#0a1f3d;--blue-900:#123a6d;--blue-700:#1d5fb8;--blue-500:#2b7de0;--blue-100:#eaf2fd;--blue-50:#f4f8fe;--grey-950:#14181f;--grey-800:#252b35;--grey-600:#4b5565;--grey-200:#e2e8f0;--gold:#c9a227;--gold-light:#e8c766;--radius:18px;--shadow:0 14px 38px rgba(10,31,61,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--grey-800);background:linear-gradient(180deg,var(--blue-50),#fff 420px);line-height:1.6}
+a{color:var(--blue-700)}:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px;border-radius:6px}
+.container{width:min(1100px,calc(100% - 40px));margin-inline:auto}
+header{background:linear-gradient(140deg,var(--grey-950),var(--blue-950) 60%,var(--blue-900));color:#dbe7f7;padding:1.1rem 0 3rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none;font-weight:800}
+.brand-mark{background:linear-gradient(120deg,var(--blue-700),var(--blue-500));border:1px solid rgba(232,199,102,.6);border-radius:12px;padding:.45rem .6rem}
+.back{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:.5rem 1rem;border-radius:999px;font-weight:700}.back:hover{background:rgba(255,255,255,.12)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800;color:var(--gold-light);margin:2.6rem 0 .8rem}
+h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;margin:0 0 1rem;letter-spacing:-.02em}
+.lede{max-width:720px;font-size:1.08rem;margin:0}
+main{padding:2.2rem 0 4rem}
+.card{background:#fff;border:1px solid var(--grey-200);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem;margin-bottom:1.4rem}
+.summary{display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center}
+.big{font-size:2.6rem;font-weight:800;color:var(--blue-900);line-height:1}
+.bar{height:14px;background:var(--blue-100);border-radius:999px;overflow:hidden;margin-top:.7rem}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--blue-700),var(--blue-500));border-radius:999px;transition:width .35s ease}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap}
+button{font:inherit;font-weight:700;border-radius:999px;padding:.65rem 1.25rem;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:linear-gradient(120deg,var(--blue-900),var(--blue-500));color:#fff}.btn-primary:hover{filter:brightness(1.1)}
+.btn-outline{background:#fff;border-color:var(--blue-700);color:var(--blue-700)}.btn-outline:hover{background:var(--blue-50)}
+.cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+h2{margin:0;color:var(--grey-950);font-size:1.35rem}
+.cat-count{font-weight:800;color:var(--blue-700)}
+.mini-bar{height:8px;background:var(--blue-100);border-radius:999px;overflow:hidden;margin:.7rem 0 1rem}
+.mini-bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .35s ease}
+ul.checks{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+ul.checks li{border-radius:12px}ul.checks li:hover{background:var(--blue-50)}
+label.check{display:flex;gap:.75rem;align-items:flex-start;padding:.55rem .7rem;cursor:pointer}
+input[type=checkbox]{width:1.15rem;height:1.15rem;margin-top:.22rem;accent-color:var(--blue-700);flex:none}
+label.check span{flex:1}input:checked+span{color:var(--grey-600);text-decoration:line-through}
+.hint{display:block;font-size:.88rem;color:var(--grey-600);text-decoration:none}
+footer{background:var(--grey-950);color:#c7d3e6;padding:2rem 0}
+footer a{color:var(--gold-light)}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:640px){.summary{grid-template-columns:1fr}.card{padding:1.15rem}}
+@media print{header .back,.actions,footer{display:none}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">MS</span> Muhammad Saif</a>
+      <a class="back" href="../index.html#projects">← Back to Portfolio</a>
+    </div>
+    <p class="eyebrow">Personal Project · SEO Tool</p>
+    <h1>Interactive SEO Audit Checklist</h1>
+    <p class="lede">A practical checklist I built to structure website SEO audits across technical, on-page, content, off-page and local SEO. Tick items off as you review a site — your progress is saved in your browser.</p>
+  </div>
+</header>
+<main class="container">
+  <section class="card summary" aria-labelledby="progress-heading">
+    <div>
+      <h2 id="progress-heading">Audit progress</h2>
+      <p><span class="big" id="percent">0%</span> <span id="count">0 of 0 checks complete</span></p>
+      <div class="bar" role="progressbar" aria-label="Overall audit progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="download">Download summary (.txt)</button>
+      <button type="button" class="btn-outline" id="print">Print checklist</button>
+      <button type="button" class="btn-outline" id="reset">Reset</button>
+    </div>
+  </section>
+  <div id="categories"></div>
+  <p class="card"><strong>How to use:</strong> work through each group for the website you are auditing, tick what is already in place, then download the summary to keep a record of completed and pending items. Progress is stored only in your browser (localStorage) — nothing is sent anywhere.</p>
+</main>
+<footer>
+  <div class="container foot">
+    <p>Built by <strong>Muhammad Saif</strong> — SEO Expert &amp; Front-End Developer, Bahawalpur, Pakistan.</p>
+    <p><a href="../index.html">Portfolio</a> · <a href="mailto:saififriendsforever@gmail.com">Email</a> · <a href="https://wa.me/923196947987" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://github.com/saififriends4ever-cell" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+<script>
+"use strict";
+var DATA = [
+  { id:"technical", title:"Technical SEO", items:[
+    ["Site is served over HTTPS with a valid SSL certificate","Check for mixed-content warnings too."],
+    ["XML sitemap exists, is valid, and is submitted in Google Search Console",""],
+    ["robots.txt is present and does not block important pages or assets",""],
+    ["Canonical tags are set correctly on key pages","Self-referencing canonicals on indexable pages."],
+    ["No important pages are accidentally set to noindex","Check meta robots and X-Robots-Tag headers."],
+    ["Pages load quickly on mobile (Core Web Vitals reviewed)","Use PageSpeed Insights / Search Console reports."],
+    ["Site is mobile-friendly and responsive at common screen sizes",""],
+    ["No broken internal links or redirect chains","Fix 404s and shorten chains to one hop."],
+    ["Structured data (schema) added where relevant and validated","Test with Google's Rich Results Test."],
+    ["Clean, descriptive URL structure with no duplicate parameter pages",""]
+  ]},
+  { id:"onpage", title:"On-Page SEO", items:[
+    ["Every page has a unique, descriptive title tag (about 50-60 characters)",""],
+    ["Every page has a unique meta description (about 140-160 characters)",""],
+    ["Each page has one clear H1 and a logical heading hierarchy",""],
+    ["Target keyword appears naturally in title, H1, intro and URL","Avoid keyword stuffing."],
+    ["Images have descriptive file names and alt text",""],
+    ["Internal links connect related pages with descriptive anchor text",""],
+    ["Open Graph and Twitter Card tags are set for social sharing",""],
+    ["Content is easy to scan: short paragraphs, subheadings, lists",""]
+  ]},
+  { id:"content", title:"Content", items:[
+    ["Content matches the search intent behind its target keyword","Informational, commercial, transactional or navigational."],
+    ["Pages cover their topic thoroughly and answer common questions",""],
+    ["No thin, duplicated or outdated pages left unaddressed","Merge, update or remove where needed."],
+    ["Keyword research done: primary and supporting terms mapped to pages","Avoid keyword cannibalisation between pages."],
+    ["Content is original and demonstrates experience and expertise",""],
+    ["Calls to action are clear on service and landing pages",""],
+    ["Blog/content plan exists with topics grouped by theme",""]
+  ]},
+  { id:"offpage", title:"Off-Page SEO", items:[
+    ["Backlink profile reviewed for quality and relevance","Disavow only clearly toxic links, if needed."],
+    ["Brand mentions and citations are consistent across the web",""],
+    ["Social profiles link back to the website",""],
+    ["Digital PR / outreach opportunities identified","Relevant sites in the same niche or location."],
+    ["No paid link schemes or other manipulative link building",""],
+    ["Competitor backlink gaps reviewed for realistic opportunities",""]
+  ]},
+  { id:"local", title:"Local SEO", items:[
+    ["Google Business Profile claimed, verified and fully completed",""],
+    ["Business name, address and phone (NAP) consistent everywhere",""],
+    ["Opening hours, categories and services kept up to date",""],
+    ["Reviews are requested and responded to professionally",""],
+    ["Location/service-area pages exist where relevant","With genuinely local content, not duplicated templates."],
+    ["LocalBusiness schema added with accurate details",""],
+    ["Listed in relevant local directories",""]
+  ]}
+];
+var KEY = "ms-seo-audit-checklist-v1";
+var state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+var wrap = document.getElementById("categories");
+DATA.forEach(function(cat){
+  var section = document.createElement("section");
+  section.className = "card";
+  section.setAttribute("aria-labelledby", "h-" + cat.id);
+  var head = document.createElement("div"); head.className = "cat-head";
+  var h = document.createElement("h2"); h.id = "h-" + cat.id; h.textContent = cat.title;
+  var count = document.createElement("span"); count.className = "cat-count"; count.id = "count-" + cat.id;
+  head.appendChild(h); head.appendChild(count);
+  var mini = document.createElement("div"); mini.className = "mini-bar";
+  var fill = document.createElement("div"); fill.id = "fill-" + cat.id; mini.appendChild(fill);
+  var ul = document.createElement("ul"); ul.className = "checks";
+  cat.items.forEach(function(item, i){
+    var id = cat.id + "-" + i;
+    var li = document.createElement("li");
+    var label = document.createElement("label"); label.className = "check"; label.htmlFor = id;
+    var box = document.createElement("input");
+    box.type = "checkbox"; box.id = id; box.dataset.cat = cat.id;
+    box.checked = !!state[id];
+    box.addEventListener("change", function(){ state[id] = box.checked; save(); update(); });
+    var span = document.createElement("span");
+    span.textContent = item[0];
+    if (item[1]) { var hint = document.createElement("span"); hint.className = "hint"; hint.textContent = item[1]; span.appendChild(hint); }
+    label.appendChild(box); label.appendChild(span);
+    li.appendChild(label); ul.appendChild(li);
+  });
+  section.appendChild(head); section.appendChild(mini); section.appendChild(ul);
+  wrap.appendChild(section);
+});
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function totals(){
+  var total = 0, done = 0, per = {};
+  DATA.forEach(function(cat){
+    var d = 0;
+    cat.items.forEach(function(_, i){ total++; if (state[cat.id + "-" + i]) { done++; d++; } });
+    per[cat.id] = { done:d, total:cat.items.length };
+  });
+  return { total:total, done:done, per:per };
+}
+function update(){
+  var t = totals();
+  var pct = t.total ? Math.round(t.done / t.total * 100) : 0;
+  document.getElementById("percent").textContent = pct + "%";
+  document.getElementById("count").textContent = t.done + " of " + t.total + " checks complete";
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("progress-bar").setAttribute("aria-valuenow", pct);
+  DATA.forEach(function(cat){
+    var p = t.per[cat.id];
+    document.getElementById("count-" + cat.id).textContent = p.done + " / " + p.total;
+    document.getElementById("fill-" + cat.id).style.width = (p.total ? p.done / p.total * 100 : 0) + "%";
+  });
+}
+document.getElementById("reset").addEventListener("click", function(){
+  state = {}; save();
+  document.querySelectorAll("input[type=checkbox]").forEach(function(b){ b.checked = false; });
+  update();
+});
+document.getElementById("print").addEventListener("click", function(){ window.print(); });
+document.getElementById("download").addEventListener("click", function(){
+  var t = totals();
+  var lines = ["SEO AUDIT CHECKLIST SUMMARY", "Generated " + new Date().toLocaleString(),
+    "Progress: " + t.done + " of " + t.total + " checks complete (" + (t.total ? Math.round(t.done/t.total*100) : 0) + "%)", ""];
+  DATA.forEach(function(cat){
+    lines.push("== " + cat.title.toUpperCase() + " (" + t.per[cat.id].done + "/" + t.per[cat.id].total + ") ==");
+    cat.items.forEach(function(item, i){
+      lines.push((state[cat.id + "-" + i] ? "[x] " : "[ ] ") + item[0]);
+    });
+    lines.push("");
+  });
+  lines.push("Checklist by Muhammad Saif - https://saififriends4ever-cell.github.io/");
+  var blob = new Blob([lines.join("\n")], { type:"text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "seo-audit-checklist.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+});
+update();
+</script>
+</body>
+</html>

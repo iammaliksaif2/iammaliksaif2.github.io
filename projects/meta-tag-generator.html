@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Meta Tag Generator — Muhammad Saif</title>
+<meta name="description" content="Generate SEO title, meta description, canonical, robots, Open Graph and Twitter Card tags with live Google and social previews. Built by Muhammad Saif.">
+<meta name="author" content="Muhammad Saif">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#123a6d">
+<link rel="canonical" href="https://saififriends4ever-cell.github.io/projects/meta-tag-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SEO Meta Tag Generator — Muhammad Saif">
+<meta property="og:description" content="Create meta, Open Graph and Twitter Card tags with character counters and live previews.">
+<meta property="og:url" content="https://saififriends4ever-cell.github.io/projects/meta-tag-generator.html">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<style>
+:root{--blue-950:#0a1f3d;--blue-900:#123a6d;--blue-700:#1d5fb8;--blue-500:#2b7de0;--blue-100:#eaf2fd;--blue-50:#f4f8fe;--grey-950:#14181f;--grey-800:#252b35;--grey-600:#4b5565;--grey-200:#e2e8f0;--gold:#c9a227;--gold-light:#e8c766;--green:#137547;--amber:#9a6b00;--red:#b3261e;--radius:18px;--shadow:0 14px 38px rgba(10,31,61,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--grey-800);background:linear-gradient(180deg,var(--blue-50),#fff 420px);line-height:1.6}
+a{color:var(--blue-700)}:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px;border-radius:6px}
+.container{width:min(1100px,calc(100% - 40px));margin-inline:auto}
+header{background:linear-gradient(140deg,var(--grey-950),var(--blue-950) 60%,var(--blue-900));color:#dbe7f7;padding:1.1rem 0 3rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none;font-weight:800}
+.brand-mark{background:linear-gradient(120deg,var(--blue-700),var(--blue-500));border:1px solid rgba(232,199,102,.6);border-radius:12px;padding:.45rem .6rem}
+.back{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:.5rem 1rem;border-radius:999px;font-weight:700}.back:hover{background:rgba(255,255,255,.12)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800;color:var(--gold-light);margin:2.6rem 0 .8rem}
+h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;margin:0 0 1rem;letter-spacing:-.02em}
+.lede{max-width:720px;font-size:1.08rem;margin:0}
+main{padding:2.2rem 0 4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+.card{background:#fff;border:1px solid var(--grey-200);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem;margin-bottom:1.4rem}
+h2{margin:0 0 1rem;color:var(--grey-950);font-size:1.35rem}
+.field{margin-bottom:1.1rem}
+label{display:flex;justify-content:space-between;gap:1rem;font-weight:700;color:var(--grey-950);margin-bottom:.35rem}
+.counter{font-size:.82rem;font-weight:700;color:var(--grey-600);white-space:nowrap}
+.counter.good{color:var(--green)}.counter.warn{color:var(--amber)}.counter.bad{color:var(--red)}
+input,textarea,select{width:100%;font:inherit;padding:.65rem .8rem;border:1px solid var(--grey-200);border-radius:12px;background:#fff;color:var(--grey-800)}
+input:focus,textarea:focus,select:focus{border-color:var(--blue-500);outline:3px solid var(--blue-100)}
+textarea{resize:vertical;min-height:4.5rem}
+.hint{font-size:.86rem;color:var(--grey-600);margin:.3rem 0 0}
+button{font:inherit;font-weight:700;border-radius:999px;padding:.65rem 1.25rem;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:linear-gradient(120deg,var(--blue-900),var(--blue-500));color:#fff}.btn-primary:hover{filter:brightness(1.1)}
+.btn-outline{background:#fff;border-color:var(--blue-700);color:var(--blue-700)}.btn-outline:hover{background:var(--blue-50)}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+pre{background:var(--grey-950);color:#dbe7f7;border-radius:14px;padding:1.1rem;overflow:auto;font-size:.85rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.serp{border:1px solid var(--grey-200);border-radius:14px;padding:1.1rem;background:#fff}
+.serp .url{color:#202124;font-size:.88rem}.serp .url span{color:var(--grey-600)}
+.serp .title{color:#1a0dab;font-size:1.25rem;line-height:1.3;margin:.15rem 0}
+.serp .desc{color:#4d5156;font-size:.92rem;margin:0}
+.social{border:1px solid var(--grey-200);border-radius:14px;overflow:hidden;background:#fff}
+.social .img{aspect-ratio:1200/630;background:linear-gradient(140deg,var(--blue-950),var(--blue-700));color:#dbe7f7;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;font-weight:700}
+.social .img img{width:100%;height:100%;object-fit:cover}
+.social .body{padding:.9rem 1.1rem}.social .domain{text-transform:uppercase;font-size:.75rem;color:var(--grey-600);letter-spacing:.06em}
+.social .stitle{font-weight:800;color:var(--grey-950);margin:.2rem 0}.social .sdesc{color:var(--grey-600);font-size:.92rem;margin:0}
+.status{font-weight:700;color:var(--green)}
+footer{background:var(--grey-950);color:#c7d3e6;padding:2rem 0}footer a{color:var(--gold-light)}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.card{padding:1.15rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">MS</span> Muhammad Saif</a>
+      <a class="back" href="../index.html#projects">← Back to Portfolio</a>
+    </div>
+    <p class="eyebrow">Personal Project · SEO Tool</p>
+    <h1>SEO Meta Tag Generator</h1>
+    <p class="lede">Write your page title and description, check them against ideal lengths, preview how the page may look in Google and on social media, then copy ready-to-paste HTML.</p>
+  </div>
+</header>
+<main class="container">
+  <div class="grid">
+    <section class="card" aria-labelledby="form-heading">
+      <h2 id="form-heading">Page details</h2>
+      <form id="meta-form" novalidate>
+        <div class="field">
+          <label for="f-title">Page title <span class="counter" id="c-title"></span></label>
+          <input id="f-title" name="title" type="text" value="SEO Services in Bahawalpur | Muhammad Saif" autocomplete="off">
+          <p class="hint">Aim for about 50–60 characters so it is less likely to be truncated.</p>
+        </div>
+        <div class="field">
+          <label for="f-desc">Meta description <span class="counter" id="c-desc"></span></label>
+          <textarea id="f-desc" name="description">Muhammad Saif helps businesses grow with strategic SEO and modern web development. Explore on-page, technical and local SEO services.</textarea>
+          <p class="hint">Aim for about 140–160 characters with a clear benefit and call to action.</p>
+        </div>
+        <div class="field">
+          <label for="f-keywords">Keywords (optional) <span class="counter" id="c-keywords"></span></label>
+          <input id="f-keywords" name="keywords" type="text" placeholder="seo services, technical seo, local seo" autocomplete="off">
+          <p class="hint">Most search engines ignore this tag; included for completeness.</p>
+        </div>
+        <div class="field">
+          <label for="f-canonical">Canonical URL</label>
+          <input id="f-canonical" name="canonical" type="url" value="https://saififriends4ever-cell.github.io/" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-robots">Robots</label>
+          <select id="f-robots" name="robots">
+            <option value="index, follow" selected>index, follow (default)</option>
+            <option value="noindex, follow">noindex, follow</option>
+            <option value="index, nofollow">index, nofollow</option>
+            <option value="noindex, nofollow">noindex, nofollow</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-ogtitle">Open Graph title <span class="counter" id="c-ogtitle"></span></label>
+          <input id="f-ogtitle" name="ogtitle" type="text" placeholder="Leave blank to reuse the page title" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-ogdesc">Open Graph description <span class="counter" id="c-ogdesc"></span></label>
+          <textarea id="f-ogdesc" name="ogdesc" placeholder="Leave blank to reuse the meta description"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-ogimage">Open Graph image URL</label>
+          <input id="f-ogimage" name="ogimage" type="url" placeholder="https://example.com/og-image.jpg (1200 × 630 recommended)" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-twitter">Twitter card type</label>
+          <select id="f-twitter" name="twitter">
+            <option value="summary_large_image" selected>summary_large_image</option>
+            <option value="summary">summary</option>
+          </select>
+        </div>
+      </form>
+    </section>
+    <div>
+      <section class="card" aria-labelledby="serp-heading">
+        <h2 id="serp-heading">Google result preview</h2>
+        <div class="serp" aria-live="polite">
+          <div class="url" id="p-url">example.com</div>
+          <div class="title" id="p-title">Page title</div>
+          <p class="desc" id="p-desc">Meta description preview.</p>
+        </div>
+        <p class="hint">Preview only — Google may rewrite titles and descriptions.</p>
+      </section>
+      <section class="card" aria-labelledby="social-heading">
+        <h2 id="social-heading">Social share preview</h2>
+        <div class="social" aria-live="polite">
+          <div class="img" id="p-img">Social image preview<br>(1200 × 630)</div>
+          <div class="body">
+            <div class="domain" id="p-domain">example.com</div>
+            <p class="stitle" id="p-stitle">Open Graph title</p>
+            <p class="sdesc" id="p-sdesc">Open Graph description.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section class="card" aria-labelledby="output-heading">
+    <h2 id="output-heading">Generated HTML</h2>
+    <p>Paste this inside the <code>&lt;head&gt;</code> of your page.</p>
+    <pre id="output" tabindex="0"></pre>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="copy">Copy HTML</button>
+      <button type="button" class="btn-outline" id="download">Download .html snippet</button>
+      <span class="status" id="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container foot">
+    <p>Built by <strong>Muhammad Saif</strong> — SEO Expert &amp; Front-End Developer, Bahawalpur, Pakistan.</p>
+    <p><a href="../index.html">Portfolio</a> · <a href="mailto:saififriendsforever@gmail.com">Email</a> · <a href="https://wa.me/923196947987" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://github.com/saififriends4ever-cell" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+<script>
+"use strict";
+function $(id){ return document.getElementById(id); }
+var fields = { title:$("f-title"), desc:$("f-desc"), keywords:$("f-keywords"), canonical:$("f-canonical"),
+  robots:$("f-robots"), ogtitle:$("f-ogtitle"), ogdesc:$("f-ogdesc"), ogimage:$("f-ogimage"), twitter:$("f-twitter") };
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function counter(el, value, min, max){
+  var n = value.length;
+  el.textContent = n + " chars (ideal " + min + "–" + max + ")";
+  el.className = "counter " + (n >= min && n <= max ? "good" : (n === 0 || n > max + 20 ? "bad" : "warn"));
+}
+function hostOf(url){
+  try { return new URL(url).hostname; } catch (e) { return "example.com"; }
+}
+function render(){
+  var title = fields.title.value.trim();
+  var desc = fields.desc.value.trim();
+  var ogTitle = fields.ogtitle.value.trim() || title;
+  var ogDesc = fields.ogdesc.value.trim() || desc;
+  var canonical = fields.canonical.value.trim();
+  var ogImage = fields.ogimage.value.trim();
+  counter($("c-title"), title, 50, 60);
+  counter($("c-desc"), desc, 140, 160);
+  counter($("c-keywords"), fields.keywords.value.trim(), 0, 100);
+  counter($("c-ogtitle"), ogTitle, 40, 70);
+  counter($("c-ogdesc"), ogDesc, 100, 200);
+  $("p-url").textContent = hostOf(canonical);
+  $("p-title").textContent = title || "Page title";
+  $("p-desc").textContent = desc || "Meta description preview.";
+  $("p-domain").textContent = hostOf(canonical);
+  $("p-stitle").textContent = ogTitle || "Open Graph title";
+  $("p-sdesc").textContent = ogDesc || "Open Graph description.";
+  var imgBox = $("p-img");
+  imgBox.innerHTML = "";
+  if (ogImage) {
+    var img = document.createElement("img");
+    img.src = ogImage; img.alt = "Social share image preview";
+    img.onerror = function(){ imgBox.textContent = "Image could not be loaded — check the URL."; };
+    imgBox.appendChild(img);
+  } else {
+    imgBox.innerHTML = "Social image preview<br>(1200 × 630)";
+  }
+  var lines = [];
+  if (title) lines.push("<title>" + esc(title) + "</title>");
+  if (desc) lines.push('<meta name="description" content="' + esc(desc) + '">');
+  if (fields.keywords.value.trim()) lines.push('<meta name="keywords" content="' + esc(fields.keywords.value.trim()) + '">');
+  lines.push('<meta name="robots" content="' + esc(fields.robots.value) + '">');
+  if (canonical) lines.push('<link rel="canonical" href="' + esc(canonical) + '">');
+  lines.push("", "<!-- Open Graph -->", '<meta property="og:type" content="website">');
+  if (ogTitle) lines.push('<meta property="og:title" content="' + esc(ogTitle) + '">');
+  if (ogDesc) lines.push('<meta property="og:description" content="' + esc(ogDesc) + '">');
+  if (canonical) lines.push('<meta property="og:url" content="' + esc(canonical) + '">');
+  if (ogImage) lines.push('<meta property="og:image" content="' + esc(ogImage) + '">');
+  lines.push("", "<!-- Twitter Card -->", '<meta name="twitter:card" content="' + esc(fields.twitter.value) + '">');
+  if (ogTitle) lines.push('<meta name="twitter:title" content="' + esc(ogTitle) + '">');
+  if (ogDesc) lines.push('<meta name="twitter:description" content="' + esc(ogDesc) + '">');
+  if (ogImage) lines.push('<meta name="twitter:image" content="' + esc(ogImage) + '">');
+  $("output").textContent = lines.join("\n");
+}
+Object.keys(fields).forEach(function(k){ fields[k].addEventListener("input", render); fields[k].addEventListener("change", render); });
+$("copy").addEventListener("click", function(){
+  var text = $("output").textContent;
+  function done(){ $("status").textContent = "Copied to clipboard."; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { $("status").textContent = "Copy failed — select the code and copy manually."; }
+    ta.remove();
+  }
+});
+$("download").addEventListener("click", function(){
+  var blob = new Blob([$("output").textContent + "\n"], { type:"text/html;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "meta-tags.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+});
+render();
+</script>
+</body>
+</html>
