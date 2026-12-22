@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robots.txt Generator &amp; Tester — Muhammad Saif</title>
+<meta name="description" content="Free robots.txt generator with WordPress and e-commerce presets, custom crawler rules, safety warnings and a URL tester. Built by Muhammad Saif.">
+<meta name="author" content="Muhammad Saif">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#123a6d">
+<link rel="canonical" href="https://iammaliksaif2.github.io/projects/robots-txt-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Robots.txt Generator &amp; Tester — Muhammad Saif">
+<meta property="og:description" content="Build a safe robots.txt file with presets, custom rules, warnings and a built-in URL tester.">
+<meta property="og:image" content="https://iammaliksaif2.github.io/assets/images/project-robots-txt.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://iammaliksaif2.github.io/projects/robots-txt-generator.html">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<style>
+:root{--blue-950:#0a1f3d;--blue-900:#123a6d;--blue-700:#1d5fb8;--blue-500:#2b7de0;--blue-100:#eaf2fd;--blue-50:#f4f8fe;--grey-950:#14181f;--grey-800:#252b35;--grey-600:#4b5565;--grey-200:#e2e8f0;--gold:#c9a227;--gold-light:#e8c766;--green:#137547;--amber:#9a6b00;--red:#b3261e;--radius:18px;--shadow:0 14px 38px rgba(10,31,61,.12)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--grey-800);background:linear-gradient(180deg,var(--blue-50),#fff 420px);line-height:1.6}
+a{color:var(--blue-700)}:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px;border-radius:6px}
+.container{width:min(1100px,calc(100% - 40px));margin-inline:auto}
+header{background:linear-gradient(140deg,var(--grey-950),var(--blue-950) 60%,var(--blue-900));color:#dbe7f7;padding:1.1rem 0 3rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none;font-weight:800}
+.brand-mark{background:linear-gradient(120deg,var(--blue-700),var(--blue-500));border:1px solid rgba(232,199,102,.6);border-radius:12px;padding:.45rem .6rem}
+.back{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:.5rem 1rem;border-radius:999px;font-weight:700}.back:hover{background:rgba(255,255,255,.12)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800;color:var(--gold-light);margin:2.6rem 0 .8rem}
+h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;margin:0 0 1rem;letter-spacing:-.02em}
+.lede{max-width:720px;font-size:1.08rem;margin:0}
+main{padding:2.2rem 0 4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+.card{background:#fff;border:1px solid var(--grey-200);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem;margin-bottom:1.4rem}
+h2{margin:0 0 1rem;color:var(--grey-950);font-size:1.35rem}
+.field{margin-bottom:1.1rem}
+label{display:flex;justify-content:space-between;gap:1rem;font-weight:700;color:var(--grey-950);margin-bottom:.35rem}
+.counter{font-size:.82rem;font-weight:700;color:var(--grey-600);white-space:nowrap}
+.counter.good{color:var(--green)}.counter.warn{color:var(--amber)}.counter.bad{color:var(--red)}
+input,textarea,select{width:100%;font:inherit;padding:.65rem .8rem;border:1px solid var(--grey-200);border-radius:12px;background:#fff;color:var(--grey-800)}
+input:focus,textarea:focus,select:focus{border-color:var(--blue-500);outline:3px solid var(--blue-100)}
+textarea{resize:vertical;min-height:4.5rem}
+.hint{font-size:.86rem;color:var(--grey-600);margin:.3rem 0 0}
+button{font:inherit;font-weight:700;border-radius:999px;padding:.65rem 1.25rem;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:linear-gradient(120deg,var(--blue-900),var(--blue-500));color:#fff}.btn-primary:hover{filter:brightness(1.1)}
+.btn-outline{background:#fff;border-color:var(--blue-700);color:var(--blue-700)}.btn-outline:hover{background:var(--blue-50)}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+pre{background:var(--grey-950);color:#dbe7f7;border-radius:14px;padding:1.1rem;overflow:auto;font-size:.85rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.serp{border:1px solid var(--grey-200);border-radius:14px;padding:1.1rem;background:#fff}
+.serp .url{color:#202124;font-size:.88rem}.serp .url span{color:var(--grey-600)}
+.serp .title{color:#1a0dab;font-size:1.25rem;line-height:1.3;margin:.15rem 0}
+.serp .desc{color:#4d5156;font-size:.92rem;margin:0}
+.social{border:1px solid var(--grey-200);border-radius:14px;overflow:hidden;background:#fff}
+.social .img{aspect-ratio:1200/630;background:linear-gradient(140deg,var(--blue-950),var(--blue-700));color:#dbe7f7;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;font-weight:700}
+.social .img img{width:100%;height:100%;object-fit:cover}
+.social .body{padding:.9rem 1.1rem}.social .domain{text-transform:uppercase;font-size:.75rem;color:var(--grey-600);letter-spacing:.06em}
+.social .stitle{font-weight:800;color:var(--grey-950);margin:.2rem 0}.social .sdesc{color:var(--grey-600);font-size:.92rem;margin:0}
+.status{font-weight:700;color:var(--green)}
+footer{background:var(--grey-950);color:#c7d3e6;padding:2rem 0}footer a{color:var(--gold-light)}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.btn-small{padding:.45rem .95rem;font-size:.92rem}
+.agent{border:1px solid var(--grey-200);border-radius:14px;padding:1.1rem;margin-bottom:1rem;background:var(--blue-50)}
+.agent-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem}
+.agent-head h3{margin:0;color:var(--grey-950)}.remove{background:#fff;border-color:#f0c9c6;color:var(--red)}
+.presets{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.presets button[aria-pressed="true"]{background:var(--blue-900);color:#fff;border-color:var(--blue-900)}
+.warnings{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.warnings li{border-radius:12px;padding:.75rem 1rem;font-size:.94rem;border:1px solid}
+.w-ok{background:#eaf7f0;border-color:#bfe6cf;color:#0d5a35}
+.w-warn{background:#fff7e0;border-color:#f0df9e;color:#6b4e00}
+.w-bad{background:#fdecea;border-color:#f3c2bf;color:#7c1d18}
+.test-result{font-weight:800;border-radius:12px;padding:.85rem 1rem;margin-top:.9rem;display:none}
+.test-allow{display:block;background:#eaf7f0;color:#0d5a35}.test-block{display:block;background:#fdecea;color:#7c1d18}
+.note{background:var(--blue-50);border:1px solid var(--blue-100)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:linear-gradient(140deg,var(--grey-950),var(--blue-900));color:#dbe7f7;border-radius:var(--radius);padding:1.6rem;margin-bottom:1.4rem}
+.cta h2{color:#fff;margin-bottom:.4rem}.cta p{margin:0;max-width:620px}
+.cta .actions a{text-decoration:none;border-radius:999px;padding:.65rem 1.25rem;font-weight:700}
+.cta .wa{background:var(--gold-light);color:var(--grey-950)}.cta .mail{border:1px solid rgba(255,255,255,.5);color:#fff}
+textarea.mono{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.92rem}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.card{padding:1.15rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">MS</span> Muhammad Saif</a>
+      <a class="back" href="../index.html#projects">← Back to Portfolio</a>
+    </div>
+    <p class="eyebrow">Personal Project · Technical SEO Tool</p>
+    <h1>Robots.txt Generator &amp; Tester</h1>
+    <p class="lede">Build a safe robots.txt file in minutes: start from a preset, add crawler rules, check the safety warnings, test any URL against your rules, then copy or download the finished file.</p>
+  </div>
+</header>
+<main class="container">
+  <div class="grid">
+    <section class="card" aria-labelledby="build-heading">
+      <h2 id="build-heading">1. Build your rules</h2>
+      <div class="presets" role="group" aria-label="Presets">
+        <button type="button" class="btn-outline btn-small" data-preset="basic" aria-pressed="false">Basic website</button>
+        <button type="button" class="btn-outline btn-small" data-preset="wordpress" aria-pressed="true">WordPress</button>
+        <button type="button" class="btn-outline btn-small" data-preset="ecommerce" aria-pressed="false">E-commerce</button>
+        <button type="button" class="btn-outline btn-small" data-preset="blockall" aria-pressed="false">Block all (staging)</button>
+      </div>
+      <div class="field">
+        <label for="site-url">Website URL</label>
+        <input id="site-url" type="url" value="https://example.com" autocomplete="off" spellcheck="false">
+        <p class="hint">Used to build your sitemap line automatically.</p>
+      </div>
+      <div class="field">
+        <label for="sitemap-url">Sitemap URL</label>
+        <input id="sitemap-url" type="url" value="https://example.com/sitemap.xml" autocomplete="off" spellcheck="false">
+        <p class="hint">Leave blank if you do not have a sitemap yet. Editing this stops it following the website URL.</p>
+      </div>
+      <div id="agents"></div>
+      <div class="actions">
+        <button type="button" class="btn-outline" id="add-agent">+ Add crawler rule</button>
+      </div>
+      <p class="hint">One path per line. Use <code>*</code> as a wildcard and <code>$</code> to match the end of a URL, for example <code>/*.pdf$</code>. Leave Disallow empty to allow everything.</p>
+    </section>
+    <div>
+      <section class="card" aria-labelledby="output-heading">
+        <h2 id="output-heading">2. Your robots.txt</h2>
+        <pre id="output" tabindex="0" aria-label="Generated robots.txt content"></pre>
+        <div class="actions">
+          <button type="button" class="btn-primary" id="copy">Copy file</button>
+          <button type="button" class="btn-outline" id="download">Download robots.txt</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="hint">Upload it to your domain root so it opens at <code>yourwebsite.com/robots.txt</code>.</p>
+      </section>
+      <section class="card" aria-labelledby="check-heading">
+        <h2 id="check-heading">Safety checks</h2>
+        <ul class="warnings" id="warnings"></ul>
+      </section>
+      <section class="card" aria-labelledby="test-heading">
+        <h2 id="test-heading">3. Test a URL</h2>
+        <div class="field">
+          <label for="test-agent">Crawler</label>
+          <select id="test-agent">
+            <option value="*">All crawlers (*)</option>
+            <option value="Googlebot">Googlebot</option>
+            <option value="Bingbot">Bingbot</option>
+            <option value="GPTBot">GPTBot</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="test-url">Page URL or path</label>
+          <input id="test-url" type="text" value="/wp-admin/" autocomplete="off" spellcheck="false">
+        </div>
+        <button type="button" class="btn-primary" id="run-test">Test URL</button>
+        <p class="test-result" id="test-result" role="status" aria-live="polite"></p>
+        <p class="hint">The most specific matching rule wins, and Allow wins ties — the same logic Google uses.</p>
+      </section>
+    </div>
+  </div>
+  <section class="card note" aria-labelledby="note-heading">
+    <h2 id="note-heading">Before you publish</h2>
+    <p>Robots.txt controls <strong>crawling</strong>, not indexing: a blocked page can still appear in search results without a description. To remove a page from Google, let it be crawled and use a <code>noindex</code> tag instead. Never block your CSS, JavaScript or image folders — Google needs them to render and judge your pages. This tool is a guide; always test the live file in Google Search Console after uploading.</p>
+  </section>
+  <section class="cta" aria-labelledby="cta-heading">
+    <div>
+      <h2 id="cta-heading">Want your technical SEO checked properly?</h2>
+      <p>I am Muhammad Saif, an SEO Expert &amp; Front-End Developer in Bahawalpur, Pakistan. Send me your website and I will tell you honestly what needs fixing first.</p>
+    </div>
+    <div class="actions">
+      <a class="wa" href="https://wa.me/923196947987" target="_blank" rel="noopener noreferrer">WhatsApp Me</a>
+      <a class="mail" href="mailto:saififriendsforever@gmail.com">Email Me</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container foot">
+    <p>Built by <strong>Muhammad Saif</strong> — SEO Expert &amp; Front-End Developer, Bahawalpur, Pakistan.</p>
+    <p><a href="../index.html">Portfolio</a> · <a href="mailto:saififriendsforever@gmail.com">Email</a> · <a href="https://wa.me/923196947987" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://github.com/iammaliksaif2" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+<script>
+"use strict";
+function $(id){ return document.getElementById(id); }
+var PRESETS = {
+  basic: [ { agent:"*", allow:"", disallow:"", delay:"" } ],
+  wordpress: [ { agent:"*", allow:"/wp-admin/admin-ajax.php", disallow:"/wp-admin/\n/wp-includes/\n/?s=\n/search/", delay:"" } ],
+  ecommerce: [ { agent:"*", allow:"", disallow:"/cart/\n/checkout/\n/my-account/\n/*?add-to-cart=\n/*?orderby=\n/*?filter_", delay:"" } ],
+  blockall: [ { agent:"*", allow:"", disallow:"/", delay:"" } ]
+};
+var agentsEl = $("agents"), sitemapTouched = false;
+function lines(text){ return text.split("\n").map(function(s){ return s.trim(); }).filter(Boolean); }
+function agentBlock(data){
+  var wrap = document.createElement("div"); wrap.className = "agent";
+  wrap.innerHTML =
+    '<div class="agent-head"><h3>Crawler rule</h3><button type="button" class="remove btn-small">Remove</button></div>' +
+    '<div class="field"><label>User-agent <span class="hint">(* = all crawlers, or e.g. Googlebot, Bingbot, GPTBot)</span></label>' +
+    '<input class="a-agent" type="text" autocomplete="off" spellcheck="false" aria-label="User-agent"></div>' +
+    '<div class="field"><label>Allow paths <span class="hint">(one per line, optional)</span></label>' +
+    '<textarea class="a-allow mono" rows="2" spellcheck="false" placeholder="/public/" aria-label="Allow paths"></textarea></div>' +
+    '<div class="field"><label>Disallow paths <span class="hint">(one per line, leave empty to allow all)</span></label>' +
+    '<textarea class="a-disallow mono" rows="3" spellcheck="false" placeholder="/private/" aria-label="Disallow paths"></textarea></div>' +
+    '<div class="field"><label>Crawl-delay <span class="hint">(seconds, optional — Google ignores this)</span></label>' +
+    '<input class="a-delay" type="number" min="0" max="60" step="1" placeholder="e.g. 10" aria-label="Crawl-delay in seconds"></div>';
+  wrap.querySelector(".a-agent").value = data.agent || "*";
+  wrap.querySelector(".a-allow").value = data.allow || "";
+  wrap.querySelector(".a-disallow").value = data.disallow || "";
+  wrap.querySelector(".a-delay").value = data.delay || "";
+  wrap.querySelector(".remove").addEventListener("click", function(){
+    if (agentsEl.children.length > 1) { wrap.remove(); render(); }
+    else { $("status").textContent = "Keep at least one crawler rule."; }
+  });
+  wrap.addEventListener("input", render);
+  return wrap;
+}
+function readAgents(){
+  return Array.prototype.map.call(agentsEl.children, function(wrap){
+    return {
+      agent: wrap.querySelector(".a-agent").value.trim() || "*",
+      allow: lines(wrap.querySelector(".a-allow").value),
+      disallow: lines(wrap.querySelector(".a-disallow").value),
+      delay: wrap.querySelector(".a-delay").value.trim()
+    };
+  });
+}
+function buildFile(){
+  var blocks = readAgents().map(function(a){
+    var out = ["User-agent: " + a.agent];
+    a.allow.forEach(function(p){ out.push("Allow: " + p); });
+    if (a.disallow.length) a.disallow.forEach(function(p){ out.push("Disallow: " + p); });
+    else out.push("Disallow:");
+    if (a.delay) out.push("Crawl-delay: " + a.delay);
+    return out.join("\n");
+  });
+  var sitemap = $("sitemap-url").value.trim();
+  if (sitemap) blocks.push("Sitemap: " + sitemap);
+  return blocks.join("\n\n") + "\n";
+}
+function checkWarnings(){
+  var warns = [], agents = readAgents(), sitemap = $("sitemap-url").value.trim();
+  var star = agents.filter(function(a){ return a.agent === "*"; })[0];
+  if (star && star.disallow.indexOf("/") !== -1)
+    warns.push(["bad", "All crawlers are blocked from the whole site (Disallow: /). Only use this on a staging or private site — a live site would disappear from Google."]);
+  agents.forEach(function(a){
+    a.disallow.forEach(function(p){
+      if (/\.(css|js)|\/(css|js|assets|images|img|fonts)\//i.test(p))
+        warns.push(["warn", "\u201C" + p + "\u201D may block CSS, JavaScript or images. Google needs those files to render your pages, so blocking them can hurt rankings."]);
+      if (p.charAt(0) !== "/" && p.charAt(0) !== "*")
+        warns.push(["warn", "\u201C" + p + "\u201D does not start with / — paths should begin at your domain root, for example /" + p + "."]);
+    });
+    if (a.delay) warns.push(["warn", "Crawl-delay is set for " + a.agent + ". Bing and some crawlers respect it, but Google ignores it — use Search Console crawl settings for Google instead."]);
+  });
+  if (!sitemap) warns.push(["warn", "No sitemap line. Adding your XML sitemap helps search engines find every important page."]);
+  else if (!/^https?:\/\//i.test(sitemap)) warns.push(["bad", "The sitemap must be a full URL starting with https:// — a relative path will be ignored."]);
+  var seen = {};
+  agents.forEach(function(a){
+    if (seen[a.agent.toLowerCase()]) warns.push(["warn", "There are two rule blocks for " + a.agent + ". Merge them into one block so crawlers read every rule."]);
+    seen[a.agent.toLowerCase()] = true;
+  });
+  if (!warns.length) warns.push(["ok", "No problems found. This file allows crawling sensibly and points crawlers to your sitemap."]);
+  $("warnings").innerHTML = "";
+  warns.forEach(function(w){
+    var li = document.createElement("li");
+    li.className = "w-" + w[0]; li.textContent = w[1];
+    $("warnings").appendChild(li);
+  });
+}
+function render(){ $("output").textContent = buildFile(); checkWarnings(); }
+function applyPreset(name){
+  agentsEl.innerHTML = "";
+  PRESETS[name].forEach(function(a){ agentsEl.appendChild(agentBlock(a)); });
+  document.querySelectorAll("[data-preset]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-preset") === name ? "true" : "false");
+  });
+  render();
+}
+document.querySelectorAll("[data-preset]").forEach(function(b){
+  b.addEventListener("click", function(){ applyPreset(b.getAttribute("data-preset")); });
+});
+$("add-agent").addEventListener("click", function(){
+  agentsEl.appendChild(agentBlock({ agent:"Googlebot", allow:"", disallow:"", delay:"" }));
+  render();
+});
+$("site-url").addEventListener("input", function(){
+  if (sitemapTouched) return;
+  var site = $("site-url").value.trim().replace(/\/+$/, "");
+  $("sitemap-url").value = site ? site + "/sitemap.xml" : "";
+  render();
+});
+$("sitemap-url").addEventListener("input", function(){ sitemapTouched = true; render(); });
+function patternToRegExp(pattern){
+  var endAnchor = pattern.endsWith("$");
+  var body = endAnchor ? pattern.slice(0, -1) : pattern;
+  var escaped = body.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+  return new RegExp("^" + escaped + (endAnchor ? "$" : ""));
+}
+function testUrl(){
+  var raw = $("test-url").value.trim(), path = raw;
+  try { var u = new URL(raw); path = u.pathname + u.search; } catch (e) {
+    if (path.charAt(0) !== "/") path = "/" + path;
+  }
+  var wanted = $("test-agent").value.toLowerCase();
+  var agents = readAgents();
+  var group = agents.filter(function(a){ return a.agent.toLowerCase() === wanted; })[0]
+           || agents.filter(function(a){ return a.agent === "*"; })[0];
+  var result = $("test-result");
+  if (!group) {
+    result.className = "test-result test-allow";
+    result.textContent = "Allowed — no rule block applies to this crawler, so " + path + " can be crawled.";
+    return;
+  }
+  var best = null;
+  [["Allow", group.allow], ["Disallow", group.disallow]].forEach(function(pair){
+    pair[1].forEach(function(p){
+      if (p && patternToRegExp(p).test(path)) {
+        var score = p.replace(/\*/g, "").length;
+        if (!best || score > best.score || (score === best.score && pair[0] === "Allow"))
+          best = { type: pair[0], pattern: p, score: score };
+      }
+    });
+  });
+  if (best && best.type === "Disallow") {
+    result.className = "test-result test-block";
+    result.textContent = "Blocked for " + group.agent + " — " + path + " matches Disallow: " + best.pattern;
+  } else {
+    result.className = "test-result test-allow";
+    result.textContent = "Allowed for " + group.agent + " — " + path +
+      (best ? " matches Allow: " + best.pattern : " matches no Disallow rule") + ", so it can be crawled.";
+  }
+}
+$("run-test").addEventListener("click", testUrl);
+$("copy").addEventListener("click", function(){
+  var text = $("output").textContent;
+  function done(){ $("status").textContent = "Copied to clipboard."; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { $("status").textContent = "Copy failed — select the code and copy manually."; }
+    ta.remove();
+  }
+});
+$("download").addEventListener("click", function(){
+  var blob = new Blob([$("output").textContent], { type:"text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "robots.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  $("status").textContent = "Downloaded robots.txt — upload it to your domain root.";
+});
+applyPreset("wordpress");
+</script>
+</body>
+</html>
