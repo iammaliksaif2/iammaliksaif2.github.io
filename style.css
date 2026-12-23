@@ -1325,3 +1325,65 @@ h3{font-size:1.125rem;line-height:1.35}
 @media (prefers-reduced-motion:reduce){
  .service-card:hover,.skill-card:hover,.project-card:hover,.why-card:hover,.stat-card:hover,.btn:hover,.social-list a:hover{transform:none}
 }
+
+/* Compact cards */
+.project-card,.service-card,.skill-card,.pricing-card{padding:20px}
+.project-card img,.project-media{aspect-ratio:16/9}
+.projects-grid,.services-grid{gap:20px}
+
+/* ============================================================
+   RESTRAINT PASS — nothing overdone (2026-12-24)
+   ============================================================ */
+/* Fix compact-card bug: padding belongs on body, not outer card (media must bleed to edges) */
+.project-card{padding:0}
+.project-body{padding:20px}
+.service-card,.skill-card,.why-card,.pricing-card,.stat-card,.info-card,.timeline-card{padding:20px}
+.project-media{aspect-ratio:16/9}
+/* Hero calmer */
+.hero{padding-top:calc(var(--header-h) + clamp(2.25rem,5vw,3.75rem));padding-bottom:clamp(3rem,6vw,4.5rem)}
+.hero-grid{gap:clamp(2rem,4.5vw,3.5rem)}
+.hero-visual{width:min(360px,100%)}
+.hero-stats strong{font-size:1.25rem}
+.hero-actions{margin-top:1.5rem}
+.social-list{margin-top:1.5rem}
+.social-list a{width:40px;height:40px}
+/* Sections/headings within research max */
+.section{padding:clamp(3.5rem,7vw,5.5rem) 0}
+.section-head{margin-bottom:clamp(1.75rem,3.5vw,2.5rem)}
+.about-copy h3,.contact-form h3{font-size:1.25rem}
+.stat-card strong{font-size:1.625rem}
+.price strong{font-size:1.375rem}
+.highlights-grid strong{font-size:clamp(1.5rem,3vw,2rem)}
+/* Icons/buttons quieter */
+.icon-badge,.why-card .card-icon{width:44px;height:44px;border-radius:10px;margin-bottom:1rem}
+.icon-badge svg,.why-card .card-icon svg{width:22px;height:22px}
+.contact-list li>span{width:42px;height:42px}
+.btn{min-height:46px;padding:.6875rem 1.375rem}
+.btn-small{min-height:42px;padding:.5625rem 1rem}
+.card-grid,.projects-grid,.services-grid,.skills-grid,.process-grid,.pricing-grid{gap:1.125rem}
+.service-card:hover,.skill-card:hover,.project-card:hover,.why-card:hover,.stat-card:hover{transform:translateY(-2px)}
+/* Proof strip / form / footer lighter */
+.proof-strip{padding:1.125rem 0}
+.proof-item strong{font-size:.9375rem}
+.contact-form{padding:clamp(1.375rem,3vw,1.875rem)}
+.site-footer{padding-top:2.75rem}
+.footer-grid{gap:1.75rem;padding-bottom:2rem}
+.article-cta{padding:1.5rem}
+.blog-hero,.article-hero{padding-top:calc(var(--header-h) + clamp(2rem,5vw,3.5rem))!important}
+@media (max-width:700px){
+ .section{padding:3.25rem 0}
+ .service-card,.skill-card,.why-card,.project-body,.pricing-card,.stat-card{padding:18px}
+ .hero-visual{width:min(320px,100%)}
+}
+
+/* Mobile readability: smaller type, shorter paragraphs, clear sections */
+@media (max-width:640px){
+  body{font-size:15.5px;line-height:1.6}
+  h1{font-size:2rem;line-height:1.15}
+  h2{font-size:1.5rem;line-height:1.25}
+  h3{font-size:1.0625rem}
+  p{margin-bottom:.75rem}
+  .section{padding:2.75rem 0}
+  .container{padding-left:18px;padding-right:18px}
+  .hero p,.section-head p{font-size:.9688rem}
+}
