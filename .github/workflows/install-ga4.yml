@@ -1,0 +1,46 @@
+name: Install GA4 (temporary)
+on:
+  push:
+    paths: ['.github/workflows/install-ga4.yml']
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert GA4 tag
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          mid = 'G-B9356H4YTZ'
+          snippet = (
+              '<!-- Google tag (gtag.js) -->\n'
+              f'<script async src="https://www.googletagmanager.com/gtag/js?id={mid}"></script>\n'
+              '<script>\n'
+              '  window.dataLayer = window.dataLayer || [];\n'
+              '  function gtag(){dataLayer.push(arguments);}\n'
+              "  gtag('js', new Date());\n"
+              f"  gtag('config', '{mid}');\n"
+              '</script>\n'
+          )
+          files = [pathlib.Path('index.html')] + sorted(pathlib.Path('projects').glob('*.html'))
+          assert len(files) == 7, files
+          for p in files:
+              s = p.read_text(encoding='utf-8')
+              if mid in s:
+                  print(p, 'already has tag')
+                  continue
+              s2, n = re.subn(r'(<head[^>]*>)', lambda m: m.group(1) + '\n' + snippet, s, count=1, flags=re.I)
+              assert n == 1, p
+              p.write_text(s2, encoding='utf-8')
+              print(p, 'updated')
+          PY
+      - name: Commit and remove workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/install-ga4.yml
+          git add index.html projects/*.html
+          git commit -m "Install Google Analytics 4 tag (G-B9356H4YTZ)"
+          git push
