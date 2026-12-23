@@ -15,7 +15,10 @@ jobs:
       - name: Restore pages removed by concurrent deployment
         run: |
           set -eux
-          git checkout de83271 -- index.html blog images 404.html README.md robots.txt sitemap.xml
+          git ls-tree --name-only de83271
+          rm -rf /tmp/old && mkdir -p /tmp/old
+          git archive de83271 | tar -x -C /tmp/old
+          rsync -a --exclude '.github/' --exclude 'style.css' --exclude 'projects/' --exclude 'portfolio-final.zip' /tmp/old/ ./
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
