@@ -72,8 +72,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .section-dark h2,.section-dark h3{color:#fff}
 
 .text-gradient{
-  background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent;
+  color:var(--blue-700);
 }
+[data-theme="dark"] .text-gradient{color:#7db3f5}
 .text-gold{color:var(--gold-light)}
 .eyebrow{
   display:inline-flex;align-items:center;gap:.6rem;
@@ -589,7 +590,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 [data-theme="dark"] .site-header.is-scrolled{background:rgba(11,18,32,.96);border-color:var(--grey-200)}
 [data-theme="dark"] .brand{color:var(--text-on-dark)}
 [data-theme="dark"] .nav-toggle{background:var(--surface-dark);border-color:var(--grey-200)}
-[data-theme="dark"] .nav-toggle span{background:var(--text-on-dark)}
+[data-theme="dark"] .nav-toggle span{background:#eef3fa !important}
 [data-theme="dark"] .theme-toggle{background:var(--surface-dark);color:var(--gold-light);border-color:var(--grey-200)}
 [data-theme="dark"] .primary-nav .nav-cta{background:linear-gradient(120deg,var(--gold),var(--gold-light));color:#14181f}
 [data-theme="dark"] .primary-nav .nav-cta:hover{background:var(--gold-light);color:#14181f}
