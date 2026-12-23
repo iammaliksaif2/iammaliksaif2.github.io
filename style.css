@@ -768,3 +768,104 @@ p{text-wrap:pretty}
   .js .reveal.is-visible{animation:none}
   .hero-copy>*,.hero-visual{animation:none!important}
 }
+
+/* ============================================================
+   HEADER REDESIGN — 2026-12-24 (attractive + premium)
+   Floating glass bar, gold-accent nav, gradient Contact pill.
+   ============================================================ */
+:root{--header-h:72px}
+.site-header{
+  height:auto;inset:14px 0 auto 0;background:transparent;border:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;
+}
+.site-header .nav-wrap{
+  pointer-events:auto;height:var(--header-h);gap:.9rem;padding:0 .55rem 0 1.1rem;
+  background:rgba(255,255,255,.78);border:1px solid rgba(195,213,238,.85);border-radius:999px;
+  box-shadow:0 10px 34px rgba(10,31,61,.10),inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+  transition:box-shadow .3s var(--ease),background .3s ease,border-color .3s ease;
+}
+.site-header.is-scrolled{background:transparent;border:0;box-shadow:none}
+.site-header.is-scrolled .nav-wrap{
+  background:rgba(255,255,255,.94);border-color:var(--blue-200);
+  box-shadow:0 16px 42px rgba(10,31,61,.16),inset 0 1px 0 #fff;
+}
+/* Brand */
+.brand{gap:.7rem;flex:none}
+.brand-mark{
+  width:44px;height:44px;border-radius:13px;font-size:.92rem;letter-spacing:.05em;
+  background:linear-gradient(135deg,var(--blue-950),var(--blue-700) 62%,var(--blue-500));
+  box-shadow:0 8px 20px rgba(18,58,109,.38),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.brand-mark::after{right:6px;top:6px;width:7px;height:7px;background:var(--gold-light);box-shadow:0 0 0 2px rgba(232,199,102,.35)}
+.brand:hover .brand-mark{transform:translateY(-2px) rotate(-3deg);box-shadow:0 12px 26px rgba(18,58,109,.42)}
+.brand-text{font-size:1.08rem;font-weight:800;white-space:nowrap}
+/* Nav */
+.primary-nav{margin-left:auto}
+.primary-nav ul{gap:.1rem;flex-wrap:nowrap}
+.primary-nav a{
+  padding:.52rem .62rem;font-size:.9rem;font-weight:600;color:var(--grey-800);
+  border-radius:999px;white-space:nowrap;
+  transition:color .2s ease,background .2s ease,transform .2s var(--ease);
+}
+.primary-nav a::after{
+  left:50%;bottom:5px;height:2.5px;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light));
+  transform:translateX(-50%);transition:width .3s var(--ease);
+}
+.primary-nav a:hover,.primary-nav a.is-active{color:var(--blue-900);background:var(--blue-50)}
+.primary-nav a:hover::after,.primary-nav a.is-active::after{width:20px}
+.primary-nav .nav-cta{
+  margin-left:.55rem;padding:.62rem 1.25rem;color:#fff;font-weight:700;
+  background:linear-gradient(120deg,var(--blue-900),var(--blue-700) 70%,var(--blue-500));
+  box-shadow:0 8px 20px rgba(18,58,109,.32),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.primary-nav .nav-cta:hover{color:#fff;background:linear-gradient(120deg,var(--blue-950),var(--blue-900) 70%,var(--blue-700));transform:translateY(-2px);box-shadow:0 12px 26px rgba(18,58,109,.4)}
+/* Theme toggle + hamburger */
+.theme-toggle{width:44px;height:44px;border-color:var(--blue-200);background:rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(10,31,61,.08)}
+.theme-toggle:hover{border-color:var(--gold-light);background:#fff;transform:translateY(-2px) rotate(-8deg)}
+.nav-toggle{width:44px;height:44px;border-radius:50%;border-color:var(--blue-200);background:rgba(255,255,255,.9);padding:14px 12px;box-shadow:0 4px 14px rgba(10,31,61,.08)}
+/* Dark mode */
+[data-theme="dark"] .site-header{background:transparent}
+[data-theme="dark"] .site-header .nav-wrap{
+  background:rgba(13,24,45,.78);border-color:rgba(51,80,124,.8);
+  box-shadow:0 12px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);
+}
+[data-theme="dark"] .site-header.is-scrolled{background:transparent;border:0;box-shadow:none}
+[data-theme="dark"] .site-header.is-scrolled .nav-wrap{background:rgba(13,24,45,.95);border-color:#33507c}
+[data-theme="dark"] .primary-nav a{color:#dbe7f7}
+[data-theme="dark"] .primary-nav a:hover,[data-theme="dark"] .primary-nav a.is-active{color:#fff;background:rgba(43,125,224,.18)}
+[data-theme="dark"] .primary-nav .nav-cta{background:linear-gradient(120deg,var(--gold),var(--gold-light));color:#14181f;box-shadow:0 8px 20px rgba(232,199,102,.28)}
+[data-theme="dark"] .primary-nav .nav-cta:hover{background:linear-gradient(120deg,var(--gold-light),#f3d98a);color:#14181f}
+[data-theme="dark"] .theme-toggle,[data-theme="dark"] .nav-toggle{background:rgba(19,32,58,.9);border-color:#33507c}
+/* Fit 11 items: tighten, then hamburger earlier */
+@media (max-width:1320px){.primary-nav a{padding:.5rem .5rem;font-size:.87rem}.brand-text{font-size:1rem}}
+@media (max-width:1140px){
+  .nav-toggle{display:flex}
+  .primary-nav{
+    position:absolute;top:calc(var(--header-h) + 22px);left:20px;right:20px;margin:0;
+    background:rgba(255,255,255,.97);border:1px solid var(--blue-200);border-radius:22px;
+    box-shadow:0 28px 60px rgba(10,31,61,.2);padding:.7rem;
+    opacity:0;visibility:hidden;transform:translateY(-10px) scale(.99);transform-origin:top center;
+    transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s;
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  }
+  .primary-nav.is-open{opacity:1;visibility:visible;transform:none}
+  .primary-nav ul{flex-direction:column;align-items:stretch;gap:.12rem}
+  .primary-nav a{display:block;padding:.8rem 1rem;border-radius:14px;font-size:.98rem}
+  .primary-nav a::after{display:none}
+  .primary-nav a:hover,.primary-nav a.is-active{background:var(--blue-50)}
+  .primary-nav .nav-cta{margin:.55rem 0 0;text-align:center;padding:.85rem 1rem}
+  [data-theme="dark"] .primary-nav{background:rgba(15,26,48,.97);border-color:#33507c}
+  [data-theme="dark"] .primary-nav a:hover,[data-theme="dark"] .primary-nav a.is-active{background:rgba(43,125,224,.18)}
+}
+@media (max-width:620px){
+  .site-header{inset:10px 0 auto 0}
+  .site-header .nav-wrap{padding:0 .45rem 0 .8rem}
+  .brand-mark{width:40px;height:40px}
+  .theme-toggle,.nav-toggle{width:42px;height:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  .brand:hover .brand-mark,.primary-nav .nav-cta:hover,.theme-toggle:hover{transform:none}
+}
