@@ -1160,3 +1160,8 @@ a{color:var(--navy-2)}
 .contact-list li>span{border-radius:8px;color:var(--gold);font-weight:600}
 .field label{font-weight:600;color:var(--ink)}
 .skill-card h3::after{background:var(--gold);height:2px}
+
+/* Card text scale down */
+.project-card h3,.service-card h3,.skill-card h3,.pricing-card h3,.faq-item h3{font-size:1.125rem;line-height:1.35}
+.project-card p,.service-card p,.skill-card p,.pricing-card p,.faq-item p,.process-card p{font-size:.9375rem;line-height:1.6}
+.project-card li,.service-card li,.skill-card li{font-size:.9375rem}
