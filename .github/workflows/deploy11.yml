@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   deploy:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Unzip and deploy
@@ -22,6 +22,9 @@ jobs:
           rm -f portfolio-deploy11.zip portfolio-deploy10.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- index.html style.css portfolio-deploy11.zip portfolio-deploy10.zip
+          git add -A -- index.html style.css
+          git add -u -- portfolio-deploy11.zip
+          if git ls-files --error-unmatch portfolio-deploy10.zip >/dev/null 2>&1; then git add -u -- portfolio-deploy10.zip; fi
+          git status --short
           git diff --cached --quiet || git commit -m "Deploy index.html and style.css from portfolio-deploy11.zip (header breathing room + clean portrait); remove zip"
           git push
