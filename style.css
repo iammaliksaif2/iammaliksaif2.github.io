@@ -14,11 +14,11 @@
   --grey-950:#14181f;
   --grey-800:#252b35;
   --grey-600:#4b5565;
-  --grey-400:#8a95a5;
+  --grey-400:#5f6b7a;
   --grey-200:#e2e8f0;
   --grey-100:#f1f5f9;
   --white:#ffffff;
-  --gold:#c9a227;
+  --gold:#8a6d14;
   --gold-light:#e8c766;
   --gradient:linear-gradient(120deg,var(--blue-900),var(--blue-500));
   --gradient-dark:linear-gradient(140deg,var(--grey-950) 0%,var(--blue-950) 58%,var(--blue-900) 100%);
@@ -503,3 +503,26 @@ ul,ol{margin:0;padding:0;list-style:none}
   .section{padding:2rem 0}
   body{color:#000}
 }
+
+/* ---------- Proof strip / process / pricing / FAQ (audit fixes) ---------- */
+.proof-strip{background:var(--blue-950);color:#dbe7f7;padding:1.6rem 0}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:1.4rem;align-items:center}
+.proof-item strong{display:block;color:#fff;font-size:1.02rem}
+.proof-item span{color:#9fc2ee;font-size:.92rem}
+.proof-item{border-left:3px solid var(--gold-light);padding-left:1rem}
+.proof-links{display:flex;flex-wrap:wrap;gap:.6rem}
+.proof-links a{color:var(--grey-950);background:linear-gradient(120deg,var(--gold-light),#f0d98c);font-weight:800;text-decoration:none;padding:.55rem 1.1rem;border-radius:999px}
+.proof-links a:hover{filter:brightness(1.06)}
+.process-grid,.pricing-grid{grid-template-columns:repeat(4,1fr)}
+.pricing-grid{grid-template-columns:repeat(3,1fr)}
+.price{font-size:1.05rem}.price strong{font-size:1.7rem;color:var(--blue-900)}
+.service-tool-link{display:block;margin-top:.55rem;font-size:.92rem;color:var(--blue-700)}
+.faq-wrap{max-width:820px}
+.faq-item{background:#fff;border:1px solid var(--grey-200);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:1rem;padding:1.2rem 1.5rem}
+.faq-item summary{cursor:pointer;font-weight:800;color:var(--grey-950);font-size:1.05rem}
+.faq-item p{color:var(--grey-600);margin-top:.8rem}
+.field select{width:100%;padding:.92rem 1.05rem;border:1.5px solid var(--grey-200);border-radius:14px;font:400 1rem var(--font);color:var(--grey-950);background:var(--grey-100)}
+.field-error{color:#b3261e;font-size:.9rem;font-weight:650;margin-top:.4rem}
+.form-actions{display:grid;gap:.8rem}
+@media (max-width:1020px){.process-grid{grid-template-columns:repeat(2,1fr)}.proof-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.process-grid,.pricing-grid,.proof-grid{grid-template-columns:1fr}}

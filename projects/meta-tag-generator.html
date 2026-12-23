@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SEO Meta Tag Generator — Muhammad Saif</title>
-<meta name="description" content="Generate SEO title, meta description, canonical, robots, Open Graph and Twitter Card tags with live Google and social previews. Built by Muhammad Saif.">
+<meta name="description" content="Free SEO meta tag generator with live Google and social previews: title, description, canonical, Open Graph and Twitter tags. By Muhammad Saif.">
 <meta name="author" content="Muhammad Saif">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#123a6d">
@@ -58,6 +58,53 @@ footer{background:var(--grey-950);color:#c7d3e6;padding:2rem 0}footer a{color:va
 .foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.card{padding:1.15rem}}
 </style>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SEO Meta Tag Generator",
+    "url": "https://iammaliksaif2.github.io/projects/meta-tag-generator.html",
+    "description": "Free SEO meta tag generator with live Google and social previews: title, description, canonical, Open Graph and Twitter tags. By Muhammad Saif.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Saif",
+      "url": "https://iammaliksaif2.github.io/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://iammaliksaif2.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Projects",
+        "item": "https://iammaliksaif2.github.io/#projects"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "SEO Meta Tag Generator",
+        "item": "https://iammaliksaif2.github.io/projects/meta-tag-generator.html"
+      }
+    ]
+  }
+]
+</script>
 </head>
 <body>
 <header>
@@ -158,6 +205,7 @@ footer{background:var(--grey-950);color:#c7d3e6;padding:2rem 0}footer a{color:va
       <span class="status" id="status" role="status" aria-live="polite"></span>
     </div>
   </section>
+<section class="card" aria-label="Related projects" style="width:min(1100px,calc(100% - 40px));margin-inline:auto"><h2>Related projects</h2><p><a href="seo-audit-checklist.html">Interactive SEO Audit Checklist</a> · <a href="keyword-content-planner.html">Keyword & Content Brief Planner</a> · <a href="robots-txt-generator.html">Robots.txt Generator & Tester</a> · <a href="../index.html#projects">All projects</a></p></section>
 </main>
 <footer>
   <div class="container foot">
@@ -217,11 +265,13 @@ function render(){
   if (ogTitle) lines.push('<meta property="og:title" content="' + esc(ogTitle) + '">');
   if (ogDesc) lines.push('<meta property="og:description" content="' + esc(ogDesc) + '">');
   if (canonical) lines.push('<meta property="og:url" content="' + esc(canonical) + '">');
-  if (ogImage) lines.push('<meta property="og:image" content="' + esc(ogImage) + '">');
+  if (ogImage) lines.push('<meta property="og:image" content="https://iammaliksaif2.github.io/assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">');
   lines.push("", "<!-- Twitter Card -->", '<meta name="twitter:card" content="' + esc(fields.twitter.value) + '">');
   if (ogTitle) lines.push('<meta name="twitter:title" content="' + esc(ogTitle) + '">');
   if (ogDesc) lines.push('<meta name="twitter:description" content="' + esc(ogDesc) + '">');
-  if (ogImage) lines.push('<meta name="twitter:image" content="' + esc(ogImage) + '">');
+  if (ogImage) lines.push('<meta name="twitter:image" content="https://iammaliksaif2.github.io/assets/images/og-image.png">');
   $("output").textContent = lines.join("\n");
 }
 Object.keys(fields).forEach(function(k){ fields[k].addEventListener("input", render); fields[k].addEventListener("change", render); });

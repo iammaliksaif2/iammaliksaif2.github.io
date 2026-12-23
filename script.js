@@ -1,7 +1,6 @@
 /* ============================================================
    MUHAMMAD SAIF PORTFOLIO — vanilla JavaScript, no dependencies.
-   The contact form sends to CONTACT_EMAIL below, matching the
-   email address shown in index.html.
+   The contact form offers WhatsApp and Email (CONTACT_EMAIL) submit options.
    ============================================================ */
 "use strict";
 
@@ -133,13 +132,13 @@ if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
 
-/* ---------- Contact form: mailto fallback (no backend) ----------
-   Validates input, then opens the visitor's email app with a
-   pre-filled message addressed to CONTACT_EMAIL.
-   To use a form service instead (e.g. Formspree), set the form's
-   action/method in index.html and remove this handler. */
+/* ---------- Contact form: WhatsApp OR Email (no backend) ----------
+   Visitor chooses: "Send via WhatsApp" opens wa.me with a pre-filled
+   message; "Send via Email" opens their email app (mailto) with
+   subject/body pre-filled. Both validate first. */
 const form = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
+const WHATSAPP_NUMBER = "923196947987";
 
 function setStatus(message, isError) {
   if (!formStatus) return;
@@ -150,14 +149,20 @@ function setStatus(message, isError) {
 if (form) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    const channel = (event.submitter && event.submitter.value) || "whatsapp";
 
     const name = form.elements.name;
     const email = form.elements.email;
+    const service = form.elements.service;
     const subject = form.elements.subject;
     const message = form.elements.message;
     const fields = [name, email, subject, message];
 
-    fields.forEach((field) => field.removeAttribute("aria-invalid"));
+    fields.forEach((field) => {
+      field.removeAttribute("aria-invalid");
+      const err = document.getElementById(field.getAttribute("aria-describedby"));
+      if (err) err.hidden = true;
+    });
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const invalid = fields.filter((field) => {
@@ -167,31 +172,44 @@ if (form) {
     });
 
     if (invalid.length) {
-      invalid.forEach((field) => field.setAttribute("aria-invalid", "true"));
+      invalid.forEach((field) => {
+        field.setAttribute("aria-invalid", "true");
+        const err = document.getElementById(field.getAttribute("aria-describedby"));
+        if (err) err.hidden = false;
+      });
       setStatus("Please complete the highlighted fields with valid details.", true);
       invalid[0].focus();
       return;
     }
 
-    const body = [
+    const lines = [
       `Name: ${name.value.trim()}`,
       `Email: ${email.value.trim()}`,
+      `Service: ${service ? service.value : ""}`,
+      `Subject: ${subject.value.trim()}`,
       "",
       message.value.trim(),
-    ].join("\n");
+    ];
 
-    const mailto =
-      `mailto:${CONTACT_EMAIL}` +
-      `?subject=${encodeURIComponent(subject.value.trim())}` +
-      `&body=${encodeURIComponent(body)}`;
-
-    setStatus("Opening your email app with your message ready to send…", false);
-    window.location.href = mailto;
+    if (channel === "email") {
+      const mailto =
+        `mailto:${CONTACT_EMAIL}` +
+        `?subject=${encodeURIComponent(subject.value.trim())}` +
+        `&body=${encodeURIComponent(lines.join("\n"))}`;
+      setStatus("Opening your email app with your message ready to send…", false);
+      window.location.href = mailto;
+    } else {
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      setStatus("Opening WhatsApp with your message ready to send…", false);
+      window.open(url, "_blank", "noopener");
+    }
   });
 
-  // Clear the error state as the visitor fixes a field.
   form.addEventListener("input", (event) => {
     event.target.removeAttribute("aria-invalid");
+    const errId = event.target.getAttribute && event.target.getAttribute("aria-describedby");
+    const err = errId && document.getElementById(errId);
+    if (err) err.hidden = true;
     setStatus("", false);
   });
 }
