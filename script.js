@@ -217,3 +217,27 @@ if (form) {
 /* ---------- Footer year ---------- */
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+/* ---------- Dark mode toggle (persisted; initial theme set inline in <head>) ---------- */
+(function () {
+  var toggles = document.querySelectorAll(".theme-toggle");
+  if (!toggles.length) return;
+  function sync() {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    toggles.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(dark));
+      btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0b1220" : "#123a6d");
+  }
+  toggles.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      sync();
+    });
+  });
+  sync();
+})();
