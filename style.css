@@ -691,8 +691,8 @@ p{text-wrap:pretty}
 .hero{background:radial-gradient(760px 480px at 90% -12%,rgba(43,125,224,.13),transparent 62%),radial-gradient(520px 400px at -12% 16%,rgba(232,199,102,.10),transparent 60%),linear-gradient(180deg,var(--blue-50),#fff 82%)}
 [data-theme="dark"] .hero{background:radial-gradient(760px 480px at 90% -12%,rgba(43,125,224,.20),transparent 62%),radial-gradient(520px 400px at -12% 16%,rgba(232,199,102,.08),transparent 60%),linear-gradient(180deg,#0e1830,#0b1220 82%)}
 .hero-glow{display:none}
-.hero .text-gradient{animation:none;background:linear-gradient(105deg,var(--blue-900),var(--blue-700) 72%)}
-[data-theme="dark"] .hero .text-gradient{background:linear-gradient(105deg,var(--blue-300),#5b9bec 75%)}
+.hero .text-gradient{background:none;}
+[data-theme="dark"] .hero .text-gradient{background:none;}
 .hero-chip{animation:none;box-shadow:var(--shadow-sm);font-weight:700}
 .portrait-card{border-width:1px;border-color:var(--blue-150);box-shadow:var(--shadow-lg)}
 .portrait-card::before{opacity:.5}
