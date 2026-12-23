@@ -7,12 +7,13 @@ permissions:
   contents: write
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Unzip and deploy
         run: |
           set -e
+          if [ ! -f portfolio-deploy11.zip ]; then echo "zip already deployed/removed"; exit 0; fi
           rm -rf /tmp/d11 && mkdir -p /tmp/d11
           unzip -o portfolio-deploy11.zip -d /tmp/d11
           find /tmp/d11 -type f | sort
