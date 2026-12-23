@@ -1,0 +1,26 @@
+name: Deploy11
+on:
+  push:
+    paths: ['.github/workflows/deploy11.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and deploy
+        run: |
+          set -e
+          rm -rf /tmp/d11 && mkdir -p /tmp/d11
+          unzip -o portfolio-deploy11.zip -d /tmp/d11
+          find /tmp/d11 -type f | sort
+          cp "$(find /tmp/d11 -name index.html | head -n 1)" index.html
+          cp "$(find /tmp/d11 -name style.css | head -n 1)" style.css
+          rm -f portfolio-deploy11.zip portfolio-deploy10.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- index.html style.css portfolio-deploy11.zip portfolio-deploy10.zip
+          git diff --cached --quiet || git commit -m "Deploy index.html and style.css from portfolio-deploy11.zip (header breathing room + clean portrait); remove zip"
+          git push
