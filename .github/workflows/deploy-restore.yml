@@ -1,0 +1,26 @@
+name: Temporary restore portfolio pages
+on:
+  push:
+    paths:
+      - ".github/workflows/deploy-restore.yml"
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore pages removed by concurrent deployment
+        run: |
+          set -eux
+          git checkout de83271 -- index.html blog images 404.html README.md robots.txt sitemap.xml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Restore portfolio home, blog and assets"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
