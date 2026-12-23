@@ -1,0 +1,28 @@
+name: Deploy9
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy9.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy index.html from zip
+        run: |
+          set -e
+          rm -rf /tmp/deploy9
+          mkdir -p /tmp/deploy9
+          unzip -o portfolio-deploy9.zip -d /tmp/deploy9
+          src=$(find /tmp/deploy9 -name index.html -type f | head -n 1)
+          test -n "$src"
+          cp "$src" index.html
+          rm -f portfolio-deploy9.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html portfolio-deploy9.zip
+          git commit -m "Deploy index.html with full nav restored" || echo "No changes to commit"
+          git push
