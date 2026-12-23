@@ -1,0 +1,39 @@
+name: Deploy final portfolio
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-final2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit site
+        run: |
+          set -x
+          ls -la
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          python3 -c "import zipfile; zipfile.ZipFile('portfolio-final2.zip').extractall('/tmp/site')"
+          find /tmp/site -maxdepth 3 -type f | sort
+          SRC=/tmp/site
+          if [ ! -f "$SRC/index.html" ]; then
+            FOUND=$(find /tmp/site -maxdepth 3 -name index.html | head -n 1)
+            echo "index found at: $FOUND"
+            SRC=$(dirname "$FOUND")
+          fi
+          echo "SRC=$SRC"
+          test -f "$SRC/index.html"
+          rm -rf /tmp/site-clean && mkdir -p /tmp/site-clean
+          rsync -a --exclude='__MACOSX' --exclude='.DS_Store' "$SRC/" /tmp/site-clean/
+          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='portfolio-final.zip' --exclude='portfolio-final2.zip' /tmp/site-clean/ ./
+          rm -f portfolio-final.zip portfolio-final2.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- . ':!.github'
+          git status --short
+          git diff --cached --quiet && echo 'No changes' && exit 0
+          git commit -m 'Deploy final restrained portfolio'
+          git push origin HEAD:main
