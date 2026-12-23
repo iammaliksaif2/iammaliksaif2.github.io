@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="SEO Audit Checklist">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14181f"/><stop offset=".55" stop-color="#0a1f3d"/><stop offset="1" stop-color="#123a6d"/></linearGradient>
+  <linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d5fb8"/><stop offset="1" stop-color="#2b7de0"/></linearGradient></defs>
+  <rect width="960" height="600" fill="url(#g)"/>
+  <circle cx="830" cy="80" r="190" fill="#1d5fb8" opacity=".22"/><circle cx="90" cy="540" r="150" fill="#c9a227" opacity=".14"/>
+  <rect x="70" y="70" width="820" height="460" rx="28" fill="#ffffff" opacity=".05" stroke="#ffffff" stroke-opacity=".16"/>
+  <g transform="translate(480 215)"><rect x="-78" y="-105" width="156" height="200" rx="16" fill="#ffffff"/><rect x="-38" y="-122" width="76" height="34" rx="10" fill="url(#b)"/>
+<g stroke="#1d5fb8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-52 -48 l12 12 l22 -24"/><path d="M-52 2 l12 12 l22 -24"/><path d="M-52 52 l12 12 l22 -24"/></g>
+<g stroke="#cbd8ea" stroke-width="10" stroke-linecap="round"><path d="M-2 -48 H52"/><path d="M-2 2 H52"/><path d="M-2 52 H34"/></g></g>
+  <text x="480" y="392" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="46" font-weight="800" fill="#ffffff">SEO Audit Checklist</text>
+  <text x="480" y="442" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" fill="#b9cbe4">Technical · On-Page · Content · Local</text>
+  <rect x="410" y="472" width="140" height="5" rx="2.5" fill="#e8c766"/>
+  <text x="480" y="522" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" letter-spacing="3" fill="#e8c766">MUHAMMAD SAIF · SEO TOOLS</text>
+</svg>
