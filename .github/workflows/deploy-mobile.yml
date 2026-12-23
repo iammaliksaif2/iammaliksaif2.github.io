@@ -1,0 +1,26 @@
+name: Deploy mobile style
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy style.css from zip
+        run: |
+          set -e
+          rm -rf /tmp/unzipped
+          mkdir -p /tmp/unzipped
+          unzip -o portfolio-mobile.zip -d /tmp/unzipped
+          find /tmp/unzipped -type f -print
+          SRC=$(find /tmp/unzipped -name style.css -type f | head -n 1)
+          test -n "$SRC"
+          grep -q "15.5px" "$SRC"
+          cp "$SRC" style.css
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f portfolio-mobile.zip
+          git add style.css
+          git commit -m "Deploy mobile readability fix to style.css"
+          git push
