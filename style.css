@@ -526,3 +526,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .form-actions{display:grid;gap:.8rem}
 @media (max-width:1020px){.process-grid{grid-template-columns:repeat(2,1fr)}.proof-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.process-grid,.pricing-grid,.proof-grid{grid-template-columns:1fr}}
+
+/* Inline SVG icons (polish) */
+.arrow-icon{width:1em;height:1em;vertical-align:-.12em;display:inline-block}
+.contact-list .contact-icon svg{width:24px;height:24px}
+.why-card .card-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;margin-bottom:1rem;background:linear-gradient(140deg,var(--blue-100),#fff);border:1px solid #d7e6fa;color:var(--blue-700)}
+.why-card .card-icon svg{width:26px;height:26px}
+.back-to-top svg{width:20px;height:20px}
