@@ -1,0 +1,31 @@
+name: Temporary mobile badge deployment
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy style.css from zip and remove temporary files
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib
+          z = zipfile.ZipFile('portfolio-mobile2.zip')
+          print(z.namelist())
+          names = [n for n in z.namelist() if pathlib.PurePosixPath(n).name == 'style.css' and not n.endswith('/')]
+          if not names:
+              raise SystemExit('style.css not found in zip')
+          names.sort(key=lambda n: (n.count('/'), len(n)))
+          data = z.read(names[0])
+          pathlib.Path('style.css').write_bytes(data)
+          print('deployed', names[0], len(data))
+          PY
+          rm portfolio-mobile2.zip
+          rm .github/workflows/temp-mobile2.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy mobile availability badge spacing to style.css"
+          git push
