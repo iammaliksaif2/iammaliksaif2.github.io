@@ -1387,3 +1387,9 @@ h3{font-size:1.125rem;line-height:1.35}
   .container{padding-left:18px;padding-right:18px}
   .hero p,.section-head p{font-size:.9688rem}
 }
+
+/* Mobile hero top spacing: availability badge below header */
+@media (max-width:640px){
+  .hero{padding-top:6.5rem}
+  .availability-badge{display:inline-flex;margin-bottom:1rem}
+}
