@@ -1,0 +1,31 @@
+name: Deploy temp DM
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract index.html and clean up
+        run: |
+          set -e
+          test -f portfolio-dm.zip
+          rm -rf /tmp/dm && mkdir -p /tmp/dm
+          unzip -o portfolio-dm.zip -d /tmp/dm
+          find /tmp/dm -type f | sort
+          SRC=$(find /tmp/dm -name index.html -type f | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
+          test -n "$SRC"
+          grep -qi "Digital Marketing" "$SRC"
+          cp "$SRC" index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f portfolio-dm.zip .github/workflows/deploy-temp-dm.yml
+          git add index.html
+          git status --short
+          git commit -m "Add Digital Marketing service card to index.html"
+          git push
