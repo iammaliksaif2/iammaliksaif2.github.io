@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B9356H4YTZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B9356H4YTZ');
+  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XML Sitemap Generator &amp; Validator — Muhammad Saif</title>
+<meta name="description" content="Free XML sitemap generator and validator: paste your URLs, check for duplicates and errors, then copy or download a valid sitemap.xml. By Muhammad Saif.">
+<meta name="author" content="Muhammad Saif">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="canonical" href="https://iammaliksaif2.github.io/projects/xml-sitemap-generator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XML Sitemap Generator &amp; Validator — Muhammad Saif">
+<meta property="og:description" content="Turn a list of URLs into a valid sitemap.xml, or paste an existing sitemap to check it for errors.">
+<meta property="og:image" content="https://iammaliksaif2.github.io/assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://iammaliksaif2.github.io/projects/xml-sitemap-generator.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XML Sitemap Generator & Validator — Muhammad Saif">
+<meta name="twitter:description" content="Free XML sitemap generator and validator: paste your URLs, check for duplicates and errors, then copy or download a valid sitemap.xml. By Muhammad Saif.">
+<meta name="twitter:image" content="https://iammaliksaif2.github.io/assets/images/og-image.png">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+:root{--blue-950:#0B1F3A;--blue-900:#0B1F3A;--blue-700:#1B3A5C;--blue-500:#1B3A5C;--blue-100:#EEF2F7;--blue-50:#F7F9FC;--grey-950:#101828;--grey-800:#344054;--grey-600:#475467;--grey-200:#E4E7EC;--gold:#8A6A1F;--gold-light:#C6A15B;--green:#137547;--amber:#9a6b00;--red:#b3261e;--radius:16px;--shadow:none}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--grey-800);background:#F7F9FC;line-height:1.7}
+a{color:var(--blue-700)}:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px;border-radius:6px}
+.container{width:min(1100px,calc(100% - 40px));margin-inline:auto}
+header{background:linear-gradient(140deg,var(--grey-950),var(--blue-950) 60%,var(--blue-900));color:#dbe7f7;padding:1.1rem 0 3rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none;font-weight:800}
+.brand-mark{background:linear-gradient(120deg,var(--blue-700),var(--blue-500));border:1px solid rgba(232,199,102,.6);border-radius:12px;padding:.45rem .6rem}
+.back{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:.5rem 1rem;border-radius:999px;font-weight:700}.back:hover{background:rgba(255,255,255,.12)}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800;color:var(--gold-light);margin:2.6rem 0 .8rem}
+h1{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;margin:0 0 1rem;letter-spacing:-.02em}
+.lede{max-width:720px;font-size:1.08rem;margin:0}
+main{padding:2.2rem 0 4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+.card{background:#fff;border:1px solid var(--grey-200);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.6rem;margin-bottom:1.4rem}
+h2{margin:0 0 1rem;color:var(--grey-950);font-size:1.35rem}
+.field{margin-bottom:1.1rem}
+label{display:flex;justify-content:space-between;gap:1rem;font-weight:700;color:var(--grey-950);margin-bottom:.35rem}
+.counter{font-size:.82rem;font-weight:700;color:var(--grey-600);white-space:nowrap}
+.counter.good{color:var(--green)}.counter.warn{color:var(--amber)}.counter.bad{color:var(--red)}
+input,textarea,select{width:100%;font:inherit;padding:.65rem .8rem;border:1px solid var(--grey-200);border-radius:12px;background:#fff;color:var(--grey-800)}
+input:focus,textarea:focus,select:focus{border-color:var(--blue-500);outline:3px solid var(--blue-100)}
+textarea{resize:vertical;min-height:4.5rem}
+.hint{font-size:.86rem;color:var(--grey-600);margin:.3rem 0 0}
+button{font:inherit;font-weight:700;border-radius:999px;padding:.65rem 1.25rem;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:linear-gradient(120deg,var(--blue-900),var(--blue-500));color:#fff}.btn-primary:hover{filter:brightness(1.1)}
+.btn-outline{background:#fff;border-color:var(--blue-700);color:var(--blue-700)}.btn-outline:hover{background:var(--blue-50)}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+pre{background:var(--grey-950);color:#dbe7f7;border-radius:14px;padding:1.1rem;overflow:auto;font-size:.85rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.serp{border:1px solid var(--grey-200);border-radius:14px;padding:1.1rem;background:#fff}
+.serp .url{color:#202124;font-size:.88rem}.serp .url span{color:var(--grey-600)}
+.serp .title{color:#1a0dab;font-size:1.25rem;line-height:1.3;margin:.15rem 0}
+.serp .desc{color:#4d5156;font-size:.92rem;margin:0}
+.social{border:1px solid var(--grey-200);border-radius:14px;overflow:hidden;background:#fff}
+.social .img{aspect-ratio:1200/630;background:linear-gradient(140deg,var(--blue-950),var(--blue-700));color:#dbe7f7;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;font-weight:700}
+.social .img img{width:100%;height:100%;object-fit:cover}
+.social .body{padding:.9rem 1.1rem}.social .domain{text-transform:uppercase;font-size:.75rem;color:var(--grey-600);letter-spacing:.06em}
+.social .stitle{font-weight:800;color:var(--grey-950);margin:.2rem 0}.social .sdesc{color:var(--grey-600);font-size:.92rem;margin:0}
+.status{font-weight:700;color:var(--green)}
+footer{background:var(--grey-950);color:#c7d3e6;padding:2rem 0}footer a{color:var(--gold-light)}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.btn-small{padding:.45rem .95rem;font-size:.92rem}
+.agent{border:1px solid var(--grey-200);border-radius:14px;padding:1.1rem;margin-bottom:1rem;background:var(--blue-50)}
+.agent-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem}
+.agent-head h3{margin:0;color:var(--grey-950)}.remove{background:#fff;border-color:#f0c9c6;color:var(--red)}
+.presets{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.presets button[aria-pressed="true"]{background:var(--blue-900);color:#fff;border-color:var(--blue-900)}
+.warnings{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.warnings li{border-radius:12px;padding:.75rem 1rem;font-size:.94rem;border:1px solid}
+.w-ok{background:#eaf7f0;border-color:#bfe6cf;color:#0d5a35}
+.w-warn{background:#fff7e0;border-color:#f0df9e;color:#6b4e00}
+.w-bad{background:#fdecea;border-color:#f3c2bf;color:#7c1d18}
+.test-result{font-weight:800;border-radius:12px;padding:.85rem 1rem;margin-top:.9rem;display:none}
+.test-allow{display:block;background:#eaf7f0;color:#0d5a35}.test-block{display:block;background:#fdecea;color:#7c1d18}
+.note{background:var(--blue-50);border:1px solid var(--blue-100)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:linear-gradient(140deg,var(--grey-950),var(--blue-900));color:#dbe7f7;border-radius:var(--radius);padding:1.6rem;margin-bottom:1.4rem}
+.cta h2{color:#fff;margin-bottom:.4rem}.cta p{margin:0;max-width:620px}
+.cta .actions a{text-decoration:none;border-radius:999px;padding:.65rem 1.25rem;font-weight:700}
+.cta .wa{background:var(--gold-light);color:var(--grey-950)}.cta .mail{border:1px solid rgba(255,255,255,.5);color:#fff}
+textarea.mono{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.92rem}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.card{padding:1.15rem}}
+</style>
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "XML Sitemap Generator & Validator",
+    "url": "https://iammaliksaif2.github.io/projects/xml-sitemap-generator.html",
+    "description": "Free XML sitemap generator and validator: paste your URLs, check for duplicates and errors, then copy or download a valid sitemap.xml. By Muhammad Saif.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Saif",
+      "url": "https://iammaliksaif2.github.io/"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://iammaliksaif2.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Projects",
+        "item": "https://iammaliksaif2.github.io/#projects"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "XML Sitemap Generator & Validator",
+        "item": "https://iammaliksaif2.github.io/projects/xml-sitemap-generator.html"
+      }
+    ]
+  }
+]
+</script>
+<style>
+/* Dark mode (shared theme toggle) */
+.theme-toggle{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer;padding:0}
+.theme-toggle svg{width:20px;height:20px}
+.theme-toggle .icon-sun{display:none}
+[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+.topbar-actions{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+[data-theme="dark"]{--blue-700:#7db3f2;--blue-100:#1a2c47;--blue-50:#111c2f;--grey-800:#d7e2f2;--grey-600:#a8b8d0;--grey-200:#263650;--gold:#e8c766;--green:#4cc38a;--amber:#e8c766;--red:#ff8a80;--shadow:0 14px 38px rgba(0,0,0,.45);color-scheme:dark}
+[data-theme="dark"] body{background:linear-gradient(180deg,#0e1830,#0b1220 420px);color:var(--grey-800)}
+[data-theme="dark"] .card{background:#121c2e;border-color:var(--grey-200)}
+[data-theme="dark"] h2,[data-theme="dark"] h3,[data-theme="dark"] label,[data-theme="dark"] .field label,[data-theme="dark"] .agent-head h3{color:#f2f6fd}
+[data-theme="dark"] .module h3{color:#9fc2ee}
+[data-theme="dark"] input,[data-theme="dark"] textarea,[data-theme="dark"] select{background:#0f1930;color:#f2f6fd;border-color:var(--grey-200)}
+[data-theme="dark"] .btn-outline{background:transparent;color:#cfe2fb;border-color:#33507c}
+[data-theme="dark"] header .btn-outline{color:#fff;border-color:rgba(255,255,255,.5)}
+[data-theme="dark"] .tags li,[data-theme="dark"] .badge{background:var(--blue-100);color:#cfe2fb}
+[data-theme="dark"] .big,[data-theme="dark"] .cat-count{color:#9fc2ee}
+[data-theme="dark"] .remove{background:#2a1620}
+[data-theme="dark"] .w-ok,[data-theme="dark"] .test-allow{background:#123324;color:#8fe3b8;border-color:#1f5c3d}
+[data-theme="dark"] .w-warn{background:#33290f;color:#f0d98c;border-color:#6b5518}
+[data-theme="dark"] .w-bad,[data-theme="dark"] .test-block{background:#3a1a1a;color:#ffb4ab;border-color:#7c2d28}
+[data-theme="dark"] .note{border-color:var(--grey-200)}
+@media print{.theme-toggle{display:none}}
+</style>
+
+<style id="final-professional-polish">
+:root{--bg:#F7F9FC;--surface:#fff;--surface-2:#EEF2F7;--navy:#0B1F3A;--navy-2:#1B3A5C;--ink:#101828;--body:#344054;--muted:#667085;--line:#E4E7EC;--gold:#C6A15B;--gold-text:#8A6A1F;--gold-tint:#FAF3E3;--grey-950:#101828;--grey-800:#344054;--grey-600:#475467;--grey-200:#E4E7EC;--blue-950:#0B1F3A;--blue-900:#0B1F3A;--blue-700:#1B3A5C;--blue-500:#1B3A5C;--blue-100:#EEF2F7;--blue-50:#F7F9FC;--gold-light:#C6A15B;--radius:16px;--shadow:0 1px 2px rgba(11,31,58,.04),0 10px 28px rgba(11,31,58,.055)}
+[data-theme="dark"]{--bg:#0A1628;--surface:#101E33;--surface-2:#16263F;--navy-2:#8FB6E8;--ink:#F2F4F7;--body:#D0D5DD;--muted:#A6B2C6;--line:#22334F;--gold-text:#D8B978;--gold-tint:#2A2110;--grey-950:#F2F4F7;--grey-800:#D0D5DD;--grey-600:#B8C2D4;--grey-200:#22334F;--blue-700:#8FB6E8;--blue-500:#8FB6E8;--blue-100:#16263F;--blue-50:#0E1B30}
+html{overflow-x:clip}body{font:400 1rem/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--body);background:var(--bg);overflow-x:clip}
+[data-theme="dark"] body{background:var(--bg);color:var(--body)}
+.container{width:min(72rem,calc(100% - 2.5rem))}
+header{background:var(--navy);color:#D0D5DD;padding:1rem 0 3rem}
+.topbar{gap:.75rem}.brand{color:#fff;font-weight:600}.brand-mark{background:transparent;border:1px solid rgba(198,161,91,.65);border-radius:10px;color:#fff;font-weight:600}
+.back,.theme-toggle{min-height:44px;border-radius:10px;font-weight:600}.theme-toggle{width:44px}
+.eyebrow{font:600 .6875rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(2rem,4.5vw,3rem);line-height:1.08;letter-spacing:-.02em;font-weight:600;color:#fff;text-wrap:balance}
+.lede{font-size:1.0625rem;line-height:1.65;max-width:62ch;color:#D0D5DD}
+h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:1.5rem;line-height:1.25;font-weight:600;color:var(--ink);letter-spacing:-.015em}
+h3,.module h3,.agent-head h3{font-size:1.0625rem;line-height:1.35;font-weight:600;color:var(--ink)}
+p,li{font-size:.9375rem;line-height:1.62}.card>p,.card li{font-size:.9375rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:1.5rem;margin-bottom:1.25rem}
+[data-theme="dark"] .card{background:var(--surface);border-color:var(--line)}
+.grid{align-items:stretch;gap:1.25rem}.module,.agent,.draft,.serp,.social{height:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:1.125rem}
+.module p{font-size:.9375rem}.cover{border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.btn,button,.cta .actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;padding:.625rem 1.25rem;font-weight:600;font-size:.9375rem;text-decoration:none;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.btn:hover,button:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--gold);color:var(--navy);border-color:var(--gold)}.btn-primary:hover{background:#fff;color:var(--navy);filter:none}
+.card .btn-primary,main .btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}.card .btn-primary:hover,main .btn-primary:hover{background:var(--gold);color:var(--navy)}
+[data-theme="dark"] .card .btn-primary,[data-theme="dark"] main .btn-primary{background:var(--gold);color:var(--navy)}
+.btn-outline{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn-outline:hover{background:var(--surface-2);color:var(--ink)}
+header .btn-outline{border-color:rgba(255,255,255,.45);color:#fff}header .btn-outline:hover{background:rgba(255,255,255,.08);color:#fff}
+input,textarea,select{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:400 1rem Inter,system-ui,sans-serif;padding:.75rem .875rem}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-tint)}
+label,.field label{font-weight:600;color:var(--ink);font-size:.9375rem}.hint,.counter{color:var(--muted);font-size:.8125rem}
+.tags li,.badge{background:var(--surface-2);border:1px solid var(--line);color:var(--navy-2);font-weight:500;font-size:.8125rem;border-radius:8px}
+pre{background:var(--navy);color:#D0D5DD;border-radius:12px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.8125rem;max-width:100%}
+.social .img{background:var(--navy);color:#fff;font-weight:600}.bar>div{background:var(--navy-2)}.mini-bar>div{background:var(--gold)}
+.cta{background:var(--navy);border-radius:16px;padding:1.5rem}.cta .wa{background:var(--gold);color:var(--navy)}.cta .mail{border:1px solid rgba(255,255,255,.45);color:#fff}
+footer{background:var(--navy);color:#D0D5DD;padding:2rem 0;font-size:.9375rem}footer a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+@media(max-width:860px){.grid,.form-grid{grid-template-columns:minmax(0,1fr)}.card{padding:1.25rem}}
+@media(max-width:700px){.container{width:calc(100% - 2rem)}header{padding-bottom:2.5rem}h1{font-size:clamp(2rem,10vw,2.625rem)}.actions .btn,.actions button{flex:1 1 auto}.summary{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.topbar{align-items:flex-start}.topbar-actions{width:100%}.back{flex:1}.actions{flex-direction:column;align-items:stretch}.actions .btn,.actions button,.actions a{width:100%}}
+@media(prefers-reduced-motion:reduce){.btn:hover,button:hover{transform:none}html{scroll-behavior:auto}}
+</style>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:1rem 0}
+.stat{background:var(--surface-2,#EEF2F7);border:1px solid var(--line,#E4E7EC);border-radius:12px;padding:.8rem;text-align:center}
+.stat strong{display:block;font-size:1.4rem;color:var(--ink,#101828)}
+.stat span{font-size:.8rem;color:var(--muted,#667085)}
+textarea.urls{min-height:13rem}
+textarea.xmlin{min-height:10rem}
+pre.output{max-height:26rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <div class="topbar">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">MS</span> Muhammad Saif</a>
+      <div class="topbar-actions"><a class="back" href="../index.html#projects">← Back to Portfolio</a><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+    </div>
+    <p class="eyebrow">Personal Project · Technical SEO Tool</p>
+    <h1>XML Sitemap Generator &amp; Validator</h1>
+    <p class="lede">Paste your page URLs to generate a valid sitemap.xml — duplicates, non-HTTPS links and risky pages are flagged before you publish. Already have a sitemap? Paste it into the validator below to check it.</p>
+  </div>
+</header>
+<main class="container">
+  <div class="grid">
+    <section class="card" aria-labelledby="build-heading">
+      <h2 id="build-heading">1. Add your URLs</h2>
+      <div class="field">
+        <label for="urls">Page URLs <span class="hint">(one per line)</span></label>
+        <textarea id="urls" class="mono urls" spellcheck="false" aria-describedby="urls-hint">https://example.com/
+https://example.com/services/
+https://example.com/services/seo/
+https://example.com/about/
+https://example.com/contact/
+https://example.com/blog/first-article/</textarea>
+        <p class="hint" id="urls-hint">Optional per-URL settings: <code>URL | priority | changefreq | lastmod</code> — for example <code>https://example.com/services/ | 0.9 | weekly | 2026-12-24</code>. Leave a part empty to use the defaults below.</p>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label for="priority">Default priority</label>
+          <select id="priority">
+            <option value="auto" selected>Auto (by page depth)</option>
+            <option value="1.0">1.0 — highest</option>
+            <option value="0.8">0.8</option>
+            <option value="0.5">0.5 — normal</option>
+            <option value="">Do not include</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="changefreq">Default change frequency</label>
+          <select id="changefreq">
+            <option value="monthly" selected>Monthly</option>
+            <option value="weekly">Weekly</option>
+            <option value="daily">Daily</option>
+            <option value="yearly">Yearly</option>
+            <option value="">Do not include</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lastmod-mode">Last modified date</label>
+          <select id="lastmod-mode">
+            <option value="today" selected>Today</option>
+            <option value="custom">Custom date</option>
+            <option value="none">Do not include</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lastmod-date">Custom date</label>
+          <input id="lastmod-date" type="date">
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-outline btn-small" id="sample">Load sample URLs</button>
+        <button type="button" class="btn-outline btn-small" id="clear">Clear</button>
+      </div>
+      <div class="stats" aria-label="Sitemap summary">
+        <div class="stat"><strong id="stat-count">0</strong><span>URLs included</span></div>
+        <div class="stat"><strong id="stat-dupes">0</strong><span>Duplicates removed</span></div>
+        <div class="stat"><strong id="stat-issues">0</strong><span>Issues found</span></div>
+      </div>
+      <p class="hint">Google ignores priority and changefreq, but other search engines may read them. The <code>lastmod</code> date is the one Google does use — keep it honest and only update it when a page really changes.</p>
+    </section>
+    <div>
+      <section class="card" aria-labelledby="output-heading">
+        <h2 id="output-heading">2. Your sitemap.xml</h2>
+        <pre id="output" class="output" tabindex="0" aria-label="Generated sitemap.xml content"></pre>
+        <div class="actions">
+          <button type="button" class="btn-primary" id="copy">Copy sitemap</button>
+          <button type="button" class="btn-outline" id="download">Download sitemap.xml</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="hint">Upload it to your domain root so it opens at <code>yourwebsite.com/sitemap.xml</code>, then submit that URL in Google Search Console under Sitemaps.</p>
+      </section>
+      <section class="card" aria-labelledby="check-heading">
+        <h2 id="check-heading">Safety checks</h2>
+        <ul class="warnings" id="warnings"></ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="validate-heading">
+    <h2 id="validate-heading">3. Validate an existing sitemap</h2>
+    <p>Paste the contents of a sitemap.xml file (or load the one generated above) to check its structure, URLs, dates and values.</p>
+    <div class="field">
+      <label for="xml-input">Sitemap XML</label>
+      <textarea id="xml-input" class="mono xmlin" spellcheck="false" placeholder="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#10;&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;&gt;…"></textarea>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="validate">Validate sitemap</button>
+      <button type="button" class="btn-outline" id="load-generated">Load generated sitemap</button>
+      <span class="status" id="validate-status" role="status" aria-live="polite"></span>
+    </div>
+    <ul class="warnings" id="validate-results" style="margin-top:1rem"></ul>
+  </section>
+
+  <section class="card note" aria-labelledby="note-heading">
+    <h2 id="note-heading">Before you publish</h2>
+    <p>Only include <strong>canonical, indexable</strong> pages you want in Google — leave out admin, login, cart, checkout, search-result and thank-you pages, plus any page with a <code>noindex</code> tag or a canonical pointing elsewhere. One sitemap file can hold up to 50,000 URLs (50 MB uncompressed); larger sites split into several sitemaps linked from a sitemap index. A sitemap helps discovery, but it does not guarantee indexing — pages still need useful content and internal links.</p>
+  </section>
+  <section class="cta" aria-labelledby="cta-heading">
+    <div>
+      <h2 id="cta-heading">Want your technical SEO checked properly?</h2>
+      <p>I am Muhammad Saif, an SEO Expert &amp; Front-End Developer in Bahawalpur, Pakistan. Send me your website and I will tell you honestly what needs fixing first.</p>
+    </div>
+    <div class="actions">
+      <a class="wa" href="https://wa.me/923196947987" target="_blank" rel="noopener noreferrer">WhatsApp Me</a>
+      <a class="mail" href="mailto:saififriendsforever@gmail.com">Email Me</a>
+    </div>
+  </section>
+<section class="card" aria-label="Related projects" style="width:min(1100px,calc(100% - 40px));margin-inline:auto"><h2>Related projects</h2><p><a href="robots-txt-generator.html">Robots.txt Generator &amp; Tester</a> · <a href="seo-audit-checklist.html">Interactive SEO Audit Checklist</a> · <a href="meta-tag-generator.html">SEO Meta Tag Generator</a> · <a href="../index.html#projects">All projects</a></p></section>
+</main>
+<footer>
+  <div class="container foot">
+    <p>Built by <strong>Muhammad Saif</strong> — SEO Expert &amp; Front-End Developer, Bahawalpur, Pakistan.</p>
+    <p><a href="../index.html">Portfolio</a> · <a href="mailto:saififriendsforever@gmail.com">Email</a> · <a href="https://wa.me/923196947987" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://github.com/iammaliksaif2" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </div>
+</footer>
+<script>
+"use strict";
+function $(id){ return document.getElementById(id); }
+var FREQS = ["always","hourly","daily","weekly","monthly","yearly","never"];
+var SAMPLE = ["https://example.com/","https://example.com/services/ | 0.9 | weekly","https://example.com/services/seo/","https://example.com/about/","https://example.com/contact/","https://example.com/blog/first-article/"].join("\n");
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;"); }
+function today(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function validDate(s){
+  if(!/^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?([+-]\d{2}:?\d{2}|Z)?)?$/.test(s)) return false;
+  var d=new Date(s); return !isNaN(d.getTime());
+}
+function autoPriority(path){
+  var seg=path.split("/").filter(Boolean).length;
+  return seg===0 ? "1.0" : seg===1 ? "0.8" : seg===2 ? "0.6" : "0.4";
+}
+function parseInput(){
+  var entries=[], issues=[], seen={}, dupes=0, hosts={};
+  $("urls").value.split("\n").forEach(function(raw, i){
+    var line=raw.trim(); if(!line) return;
+    var parts=line.split("|").map(function(p){return p.trim();});
+    var urlText=parts[0], u=null;
+    try{ u=new URL(urlText); }catch(e){
+      issues.push(["bad","Line "+(i+1)+": \u201C"+urlText+"\u201D is not a valid full URL — it was left out. Start with https:// and your domain."]);
+      return;
+    }
+    if(u.protocol!=="http:" && u.protocol!=="https:"){
+      issues.push(["bad","Line "+(i+1)+": only http/https URLs belong in a sitemap — \u201C"+urlText+"\u201D was left out."]); return;
+    }
+    if(urlText.length>2048){
+      issues.push(["bad","Line "+(i+1)+": this URL is longer than 2,048 characters, the sitemap limit — it was left out."]); return;
+    }
+    if(u.hash){ issues.push(["warn",u.href+" contains a #fragment. Fragments do not belong in sitemaps, so it was removed."]); u.hash=""; }
+    var href=u.href;
+    if(seen[href]){ dupes++; return; }
+    seen[href]=true; hosts[u.host]=true;
+    if(u.protocol==="http:") issues.push(["warn",href+" uses http, not https. List the https version you want Google to index."]);
+    if(u.search) issues.push(["warn",href+" has query parameters (?…). Sitemaps should normally list clean canonical URLs without tracking or filter parameters."]);
+    if(/(^|\.)(staging|dev|test|beta)\./i.test(u.hostname)) issues.push(["warn",href+" looks like a staging/test address. Do not submit staging URLs to Google."]);
+    if(/\/(wp-admin|admin|login|cart|checkout|my-account|account|thank-you|search)(\/|$)/i.test(u.pathname))
+      issues.push(["warn",href+" looks like an admin, account or checkout page. Those pages usually should not be in a sitemap or in Google."]);
+    var priority=parts[1]||"", freq=(parts[2]||"").toLowerCase(), lastmod=parts[3]||"";
+    if(priority && !(/^(0(\.\d+)?|1(\.0+)?)$/.test(priority))){
+      issues.push(["warn","Line "+(i+1)+": priority \u201C"+priority+"\u201D is not between 0.0 and 1.0, so the default was used instead."]); priority="";
+    }
+    if(freq && FREQS.indexOf(freq)===-1){
+      issues.push(["warn","Line "+(i+1)+": changefreq \u201C"+freq+"\u201D is not a valid value ("+FREQS.join(", ")+"), so the default was used instead."]); freq="";
+    }
+    if(lastmod && !validDate(lastmod)){
+      issues.push(["warn","Line "+(i+1)+": lastmod \u201C"+lastmod+"\u201D is not a valid date (use YYYY-MM-DD), so the default was used instead."]); lastmod="";
+    }
+    if(lastmod && new Date(lastmod) > new Date()) issues.push(["warn",href+" has a lastmod date in the future ("+lastmod+"). Google may ignore it."]);
+    entries.push({href:href, path:u.pathname, priority:priority, freq:freq, lastmod:lastmod});
+  });
+  var hostList=Object.keys(hosts);
+  if(hostList.length>1) issues.push(["warn","URLs from "+hostList.length+" different hosts are mixed together ("+hostList.join(", ")+"). A sitemap should normally cover one host — split it per domain/subdomain."]);
+  if(entries.length>50000) issues.push(["bad","This sitemap has "+entries.length.toLocaleString()+" URLs. One file may hold at most 50,000 — split it into several sitemaps with a sitemap index."]);
+  return {entries:entries, issues:issues, dupes:dupes};
+}
+function buildXml(data){
+  var defP=$("priority").value, defF=$("changefreq").value, mode=$("lastmod-mode").value;
+  var defDate = mode==="today" ? today() : mode==="custom" ? ($("lastmod-date").value||today()) : "";
+  var lines=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
+  data.entries.forEach(function(e){
+    lines.push("  <url>");
+    lines.push("    <loc>"+esc(e.href)+"</loc>");
+    var lm=e.lastmod||defDate; if(lm) lines.push("    <lastmod>"+esc(lm)+"</lastmod>");
+    var cf=e.freq||defF; if(cf) lines.push("    <changefreq>"+cf+"</changefreq>");
+    var pr=e.priority || (defP==="auto" ? autoPriority(e.path) : defP);
+    if(pr) lines.push("    <priority>"+pr+"</priority>");
+    lines.push("  </url>");
+  });
+  lines.push("</urlset>");
+  return lines.join("\n")+"\n";
+}
+function renderIssues(el, issues, okText){
+  el.innerHTML="";
+  var list=issues.length?issues:[["ok",okText]];
+  list.forEach(function(w){
+    var li=document.createElement("li"); li.className="w-"+w[0]; li.textContent=w[1]; el.appendChild(li);
+  });
+}
+function render(){
+  var data=parseInput();
+  $("output").textContent=buildXml(data);
+  $("stat-count").textContent=data.entries.length;
+  $("stat-dupes").textContent=data.dupes;
+  $("stat-issues").textContent=data.issues.length;
+  var issues=data.issues.slice();
+  if(data.dupes) issues.unshift(["warn",data.dupes+" duplicate URL"+(data.dupes===1?" was":"s were")+" removed — each page should appear only once."]);
+  if(!data.entries.length) issues.unshift(["bad","No valid URLs yet. Paste at least your homepage URL, for example https://yourwebsite.com/"]);
+  renderIssues($("warnings"), issues, "No problems found. These URLs are ready to publish as sitemap.xml and submit in Google Search Console.");
+}
+["urls","priority","changefreq","lastmod-mode","lastmod-date"].forEach(function(id){
+  $(id).addEventListener("input", render); $(id).addEventListener("change", render);
+});
+$("sample").addEventListener("click", function(){ $("urls").value=SAMPLE; render(); });
+$("clear").addEventListener("click", function(){ $("urls").value=""; render(); $("urls").focus(); });
+function copyText(text, statusEl){
+  function done(){ statusEl.textContent="Copied to clipboard."; }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ statusEl.textContent="Copy failed — select the code and copy manually."; }
+    ta.remove();
+  }
+}
+$("copy").addEventListener("click", function(){ copyText($("output").textContent, $("status")); });
+$("download").addEventListener("click", function(){
+  var blob=new Blob([$("output").textContent],{type:"application/xml;charset=utf-8"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="sitemap.xml";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  $("status").textContent="Downloaded sitemap.xml — upload it to your domain root.";
+});
+$("load-generated").addEventListener("click", function(){
+  $("xml-input").value=$("output").textContent; validate();
+});
+function childText(el, name){
+  for(var i=0;i<el.children.length;i++){ if(el.children[i].localName===name) return el.children[i].textContent.trim(); }
+  return "";
+}
+function validate(){
+  var text=$("xml-input").value.trim(), issues=[];
+  var status=$("validate-status");
+  if(!text){ renderIssues($("validate-results"),[["warn","Paste a sitemap first, or load the generated one above."]],""); status.textContent=""; return; }
+  var doc=new DOMParser().parseFromString(text,"text/xml");
+  if(doc.querySelector("parsererror")){
+    renderIssues($("validate-results"),[["bad","This is not well-formed XML, so search engines cannot read it. Check for unclosed tags and raw & characters (write &amp; instead)."]],"");
+    status.textContent="Invalid XML."; return;
+  }
+  var root=doc.documentElement, rootName=root.localName;
+  if(rootName!=="urlset" && rootName!=="sitemapindex"){
+    renderIssues($("validate-results"),[["bad","The root element is <"+rootName+">. A sitemap must start with <urlset> (or <sitemapindex> for an index of sitemaps)."]],"");
+    status.textContent="Not a sitemap."; return;
+  }
+  if(root.namespaceURI!=="http://www.sitemaps.org/schemas/sitemap/0.9")
+    issues.push(["warn","The sitemap namespace is missing or different. Add xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" to the <"+rootName+"> tag."]);
+  var itemName = rootName==="urlset" ? "url" : "sitemap";
+  var items=Array.prototype.filter.call(root.children,function(el){return el.localName===itemName;});
+  if(!items.length) issues.push(["bad","No <"+itemName+"> entries found — this sitemap lists nothing."]);
+  if(items.length>50000) issues.push(["bad","This file lists "+items.length.toLocaleString()+" entries. One sitemap may hold at most 50,000 — split it with a sitemap index."]);
+  var seen={}, dupes=0, hosts={};
+  items.forEach(function(item, i){
+    var loc=childText(item,"loc"), n=i+1;
+    if(!loc){ issues.push(["bad","Entry "+n+" has no <loc> URL."]); return; }
+    var u=null; try{ u=new URL(loc); }catch(e){ issues.push(["bad","Entry "+n+": \u201C"+loc+"\u201D is not a valid absolute URL."]); return; }
+    if(seen[loc]) dupes++; seen[loc]=true; hosts[u.host]=true;
+    if(u.protocol==="http:") issues.push(["warn",loc+" uses http, not https."]);
+    if(u.hash) issues.push(["warn",loc+" contains a #fragment, which does not belong in a sitemap."]);
+    if(loc.length>2048) issues.push(["bad","Entry "+n+" is longer than 2,048 characters, the sitemap limit."]);
+    var lm=childText(item,"lastmod");
+    if(lm && !validDate(lm)) issues.push(["warn",loc+" has an invalid lastmod \u201C"+lm+"\u201D (use YYYY-MM-DD)."]);
+    if(lm && validDate(lm) && new Date(lm)>new Date()) issues.push(["warn",loc+" has a lastmod date in the future ("+lm+")."]);
+    var pr=childText(item,"priority");
+    if(pr && !(/^(0(\.\d+)?|1(\.0+)?)$/.test(pr))) issues.push(["warn",loc+" has priority \u201C"+pr+"\u201D, outside the allowed 0.0–1.0 range."]);
+    var cf=childText(item,"changefreq").toLowerCase();
+    if(cf && FREQS.indexOf(cf)===-1) issues.push(["warn",loc+" has invalid changefreq \u201C"+cf+"\u201D."]);
+  });
+  if(dupes) issues.push(["warn",dupes+" duplicate URL"+(dupes===1?"":"s")+" found — list each page once."]);
+  var hostList=Object.keys(hosts);
+  if(hostList.length>1) issues.push(["warn","URLs from "+hostList.length+" hosts are mixed ("+hostList.join(", ")+"). A sitemap should normally cover one host."]);
+  status.textContent="Checked "+items.length+" entr"+(items.length===1?"y":"ies")+" in a <"+rootName+">.";
+  renderIssues($("validate-results"), issues,
+    "Valid sitemap: "+items.length+" entr"+(items.length===1?"y":"ies")+", no structural problems found. Submit its URL in Google Search Console under Sitemaps.");
+}
+$("validate").addEventListener("click", validate);
+$("lastmod-date").value=today();
+render();
+</script>
+<script src="../script.js" defer></script>
+</body>
+</html>
