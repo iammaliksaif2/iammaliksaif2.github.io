@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://iammaliksaif2.github.io/sitemap.xml
+Sitemap: https://iammaliksaif2.github.io/frymino/sitemap.xml
+Sitemap: https://iammaliksaif2.github.io/kartlyo-store/sitemap.xml
